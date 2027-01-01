@@ -49,10 +49,10 @@
 
             <InfoBar x:Name="ErrorBar" IsClosable="False" Severity="Error"
                      IsOpen="{x:Bind HasText(Model.ErrorText), Mode=OneWay}"
-                     Visibility="{x:Bind HasText(Model.ErrorText), Mode=OneWay}" Message="{x:Bind Model.ErrorText, Mode=OneWay}">
+                     Visibility="{x:Bind ErrorVisibility(Model.Error), Mode=OneWay}" Message="{x:Bind Model.ErrorText, Mode=OneWay}">
                 <InfoBar.ActionButton>
                     <Button x:Name="ErrorAction" Content="{x:Bind ErrorActionLabel(Model.Error), Mode=OneWay}"
-                            Visibility="{x:Bind ErrorActionVisibility(Model.Error), Mode=OneWay}" Click="OnErrorAction" />
+                            Visibility="{x:Bind ErrorVisibility(Model.Error), Mode=OneWay}" Click="OnErrorAction" />
                 </InfoBar.ActionButton>
             </InfoBar>
 

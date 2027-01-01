@@ -51,7 +51,7 @@ public sealed partial class HomePage : Page
     private string EngineButtonLabel(bool started) => Loc.Get(started ? "Engine_StopButton" : "Engine_StartButton");
     private string ErrorActionLabel(EngineError error) =>
         Loc.Get(error == EngineError.MicrophoneDenied ? "Error_OpenPrivacy" : "Error_OpenDevices");
-    private Visibility ErrorActionVisibility(EngineError error) =>
+    private Visibility ErrorVisibility(EngineError error) =>
         error == EngineError.None ? Visibility.Collapsed : Visibility.Visible;
 
     private void Refresh()
