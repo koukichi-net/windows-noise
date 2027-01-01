@@ -21,6 +21,7 @@ $scope = [System.Windows.Automation.TreeScope]
 
 function Write-Settings([hashtable] $settings) {
     $null = New-Item -ItemType Directory -Force $data
+    $settings.closeToTray = $false
     $settings | ConvertTo-Json -Depth 5 | Set-Content (Join-Path $data 'settings.json') -Encoding utf8
 }
 
@@ -39,8 +40,9 @@ function Start-App {
 
 function Stop-App($process) {
     if ($process.HasExited) { throw "The app exited with code $($process.ExitCode)" }
-    $process.Kill()
-    $process.WaitForExit()
+    $null = $process.CloseMainWindow()
+    if (-not $process.WaitForExit(15000)) { $process.Kill(); throw 'The app did not close' }
+    if ($process.ExitCode -ne 0) { throw "The app closed with code $($process.ExitCode)" }
 }
 
 function Find($root, [string] $name) {

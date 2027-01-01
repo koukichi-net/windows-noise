@@ -22,6 +22,7 @@ public sealed partial class MainWindow : Window
     private readonly DispatcherQueueTimer _timer;
     private readonly TrayIcon _tray;
     private bool _exiting, _sized;
+    private bool? _visible;
 
     public MainWindow(AppModel model)
     {
@@ -143,6 +144,9 @@ public sealed partial class MainWindow : Window
 
     private void SetVisible(bool visible)
     {
+        if (_visible == visible)
+            return;
+        _visible = visible;
         _model.Engine.Processor.MetersEnabled = visible;
         if (visible)
         {
@@ -157,7 +161,8 @@ public sealed partial class MainWindow : Window
 
     private void OnAppWindowChanged(AppWindow sender, AppWindowChangedEventArgs args)
     {
-        if (_exiting || (!args.DidPresenterChange && !args.DidVisibilityChange && !args.DidSizeChange))
+        // 最小化は位置の変化としてしか届かないことがあるので、変化の種類では絞り込まない。
+        if (_exiting)
             return;
         bool minimized = sender.Presenter is OverlappedPresenter { State: OverlappedPresenterState.Minimized };
         if (minimized && sender.IsVisible && _model.Settings.MinimizeToTray)
