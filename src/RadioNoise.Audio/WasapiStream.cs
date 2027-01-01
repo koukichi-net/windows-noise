@@ -336,7 +336,8 @@ internal sealed class RenderStream(AudioDevices devices, string endpointId, stri
         _render = GetService<IAudioRenderClient>();
         _mono = new float[BufferFrames];
         int period = (int)Math.Ceiling((double)PeriodFrames * InternalRate / SampleRate);
-        _buffer = new DriftCompensatingBuffer(InternalRate, SampleRate, Math.Min(period * 2, MaxTargetSamples));
+        int target = Math.Min(period * 2, MaxTargetSamples);
+        _buffer = new DriftCompensatingBuffer(InternalRate, SampleRate, target, target * 2);
         // 始めに 1 周期分の無音を入れておく。
         Fill(Math.Min(PeriodFrames, BufferFrames));
     }

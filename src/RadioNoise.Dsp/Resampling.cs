@@ -112,24 +112,30 @@ public sealed class DriftCompensatingBuffer
 
     private readonly SpscRingBuffer _ring;
     private readonly double _outputRate, _baseStep;
+    private readonly int _targetStep, _maxTarget;
     private CubicInterpolator _interpolator;
     private double _position, _level, _ratio = 1;
     private bool _primed;
-    private int _underruns, _overruns;
+    private int _underruns, _overruns, _target;
 
     /// <param name="inputRate">書き込む側の名目の周波数。</param>
     /// <param name="outputRate">読み出す側の名目の周波数。</param>
     /// <param name="targetSamples">残量の目標(入力側のサンプル数)。</param>
-    public DriftCompensatingBuffer(double inputRate, double outputRate, int targetSamples)
+    /// <param name="maxTargetSamples">
+    /// 目標の上限。音が途切れるたびに、最初の目標の 1/4 ずつここまで増やす。0 なら増やさない。
+    /// </param>
+    public DriftCompensatingBuffer(double inputRate, double outputRate, int targetSamples, int maxTargetSamples = 0)
     {
         _outputRate = outputRate;
         _baseStep = inputRate / outputRate;
-        Target = targetSamples;
+        _target = targetSamples;
+        _maxTarget = Math.Max(targetSamples, maxTargetSamples);
+        _targetStep = Math.Max(1, targetSamples / 4);
         _level = targetSamples;
-        _ring = new SpscRingBuffer(targetSamples * 8);
+        _ring = new SpscRingBuffer(_maxTarget * 8);
     }
 
-    public int Target { get; }
+    public int Target => Volatile.Read(ref _target);
 
     public int Count => _ring.Count;
 
@@ -184,6 +190,8 @@ public sealed class DriftCompensatingBuffer
                 {
                     output[i..].Clear();
                     Interlocked.Increment(ref _underruns);
+                    // この PC では今の量だと足りない。ゲームで CPU が混んでいるときなどに起きる。
+                    Volatile.Write(ref _target, Math.Min(_target + _targetStep, _maxTarget));
                     _primed = false;
                     _position = 1;
                     _interpolator.Reset();

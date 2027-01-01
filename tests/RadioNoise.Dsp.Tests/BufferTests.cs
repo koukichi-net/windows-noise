@@ -84,6 +84,28 @@ public class BufferTests
         Assert.InRange(buffer.Count, 400, 500);
     }
 
+    [Fact]
+    public void TargetGrowsUntilLateBlocksNoLongerCauseGaps()
+    {
+        // 10 ms ごとの書き込みが、0.5 秒に 1 回 30 ms 遅れて、たまった分がまとめて届く。
+        var buffer = new DriftCompensatingBuffer(Fs, Fs, 960, 1920);
+        var block = new float[480];
+        int pending = 0, late = 0;
+        for (int i = 0; i < 6000; i++)
+        {
+            if (i == 3000)
+                late = buffer.Underruns;
+            pending++;
+            if (i % 50 >= 3)
+                for (; pending > 0; pending--)
+                    buffer.Write(block);
+            buffer.Read(block);
+        }
+        Assert.InRange(late, 1, 4);
+        Assert.Equal(late, buffer.Underruns);
+        Assert.InRange(buffer.Target, 961, 1920);
+    }
+
     [Theory]
     [InlineData(44100)]
     [InlineData(96000)]
