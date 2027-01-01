@@ -226,7 +226,7 @@
   <data name="Devices_LowLatency" xml:space="preserve"><value>低遅延モード</value></data>
   <data name="Devices_LowLatencyHelp" xml:space="preserve"><value>遅延は減りますが、CPU の負荷が増えます。ゲームの裏で使うときはオフのままにしてください。</value></data>
   <data name="Devices_Diagnostics" xml:space="preserve"><value>診断</value></data>
-  <data name="Devices_DiagnosticsFormat" xml:space="preserve"><value>遅延 {0:0.0} ms、音切れ {1} 回、あふれ {2} 回、信号処理の負荷 {3:0.00} %(1 コアに対する割合)</value></data>
+  <data name="Devices_DiagnosticsFormat" xml:space="preserve"><value>遅延 {0:0.0} ms、バッファーの目標 {4:0} ms、音切れ {1} 回、あふれ {2} 回、信号処理の負荷 {3:0.00} %(1 コアに対する割合)</value></data>
   <data name="Settings_Keys" xml:space="preserve"><value>送信とキーの割り当て</value></data>
   <data name="Settings_KeysHelp" xml:space="preserve"><value>ゲームの操作中もキーは効き、ゲームにも同じキーがそのまま届きます。管理者として実行しているアプリの操作中にキーが効かないときは、送信の切り替え方を VOX にしてください。</value></data>
   <data name="Settings_App" xml:space="preserve"><value>アプリ</value></data>

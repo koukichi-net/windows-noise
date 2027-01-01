@@ -56,6 +56,9 @@ public sealed class RadioEngine : IDisposable
 
     public int Overruns => (_sink?.Overruns ?? 0) + (_monitor?.Overruns ?? 0);
 
+    /// <summary>出力バッファーの目標残量(ミリ秒)。動いていなければ 0。</summary>
+    public double BufferTargetMs => _sink?.TargetMs ?? 0;
+
     /// <summary>マイクから出力先までの遅延(ミリ秒)。動いていなければ 0。</summary>
     public double LatencyMs => _sink is { } sink && _capture is { } capture
         ? capture.PeriodFrames * 1000.0 / capture.SampleRate + sink.BufferedMs

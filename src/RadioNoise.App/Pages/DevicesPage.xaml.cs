@@ -67,7 +67,7 @@ public sealed partial class DevicesPage : Page
         _lastDiagnostics = now;
         var engine = App.Model.Engine;
         string text = App.Model.IsRunning
-            ? Loc.Format("Devices_DiagnosticsFormat", engine.LatencyMs, engine.Underruns, engine.Overruns, engine.Processor.Meters.LoadPercent)
+            ? Loc.Format("Devices_DiagnosticsFormat", engine.LatencyMs, engine.Underruns, engine.Overruns, engine.Processor.Meters.LoadPercent, engine.BufferTargetMs)
             : Loc.Get("Engine_Stopped");
         if (DiagnosticsText.Text != text)
             DiagnosticsText.Text = text;

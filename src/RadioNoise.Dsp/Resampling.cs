@@ -109,6 +109,7 @@ public sealed class DriftCompensatingBuffer
 {
     private const double MaxCorrection = 0.005;
     private const double SmoothingSeconds = 2;
+    private const double TargetStepSeconds = 0.005;
 
     private readonly SpscRingBuffer _ring;
     private readonly double _outputRate, _baseStep;
@@ -122,7 +123,7 @@ public sealed class DriftCompensatingBuffer
     /// <param name="outputRate">読み出す側の名目の周波数。</param>
     /// <param name="targetSamples">残量の目標(入力側のサンプル数)。</param>
     /// <param name="maxTargetSamples">
-    /// 目標の上限。音が途切れるたびに、最初の目標の 1/4 ずつここまで増やす。0 なら増やさない。
+    /// 目標の上限。音が途切れるたびに、5 ms ずつここまで増やす。0 なら増やさない。
     /// </param>
     public DriftCompensatingBuffer(double inputRate, double outputRate, int targetSamples, int maxTargetSamples = 0)
     {
@@ -130,7 +131,7 @@ public sealed class DriftCompensatingBuffer
         _baseStep = inputRate / outputRate;
         _target = targetSamples;
         _maxTarget = Math.Max(targetSamples, maxTargetSamples);
-        _targetStep = Math.Max(1, targetSamples / 4);
+        _targetStep = (int)(inputRate * TargetStepSeconds);
         _level = targetSamples;
         _ring = new SpscRingBuffer(_maxTarget * 8);
     }

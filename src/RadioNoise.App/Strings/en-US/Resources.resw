@@ -226,7 +226,7 @@
   <data name="Devices_LowLatency" xml:space="preserve"><value>Low latency mode</value></data>
   <data name="Devices_LowLatencyHelp" xml:space="preserve"><value>Reduces delay but uses more CPU. Leave this off while gaming.</value></data>
   <data name="Devices_Diagnostics" xml:space="preserve"><value>Diagnostics</value></data>
-  <data name="Devices_DiagnosticsFormat" xml:space="preserve"><value>Latency {0:0.0} ms, {1} underruns, {2} overruns, signal processing load {3:0.00} % of one core</value></data>
+  <data name="Devices_DiagnosticsFormat" xml:space="preserve"><value>Latency {0:0.0} ms, buffer target {4:0} ms, {1} underruns, {2} overruns, signal processing load {3:0.00} % of one core</value></data>
   <data name="Settings_Keys" xml:space="preserve"><value>Transmission and keys</value></data>
   <data name="Settings_KeysHelp" xml:space="preserve"><value>Keys work while you play, and the game still receives them. If keys do not work while an app running as administrator is in front, use VOX.</value></data>
   <data name="Settings_App" xml:space="preserve"><value>App</value></data>

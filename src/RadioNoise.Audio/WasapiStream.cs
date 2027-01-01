@@ -312,7 +312,8 @@ internal sealed class RenderStream(AudioDevices devices, string endpointId, stri
     : WasapiStream(devices, endpointId, name, raw: false, lowLatency), IAudioSink
 {
     private const int InternalRate = 48000;
-    private const int MaxTargetSamples = InternalRate / 50; // 20 ms
+    private const int InitialTargetLimit = InternalRate / 50; // 20 ms
+    private const int MaxTargetSamples = InternalRate / 25; // 40 ms
 
     private IAudioRenderClient _render = null!;
     private DriftCompensatingBuffer? _buffer;
@@ -326,6 +327,9 @@ internal sealed class RenderStream(AudioDevices devices, string endpointId, stri
 
     public int Overruns => _buffer?.Overruns ?? 0;
 
+    /// <summary>残量の目標(ミリ秒)。音が途切れると増える。</summary>
+    public double TargetMs => (_buffer?.Target ?? 0) * 1000.0 / InternalRate;
+
     /// <summary>バッファーにたまっている音声の長さ(ミリ秒)。</summary>
     public double BufferedMs => _buffer is { } b
         ? b.SmoothedLevel * 1000 / InternalRate + Volatile.Read(ref _padding) * 1000.0 / SampleRate
@@ -336,8 +340,8 @@ internal sealed class RenderStream(AudioDevices devices, string endpointId, stri
         _render = GetService<IAudioRenderClient>();
         _mono = new float[BufferFrames];
         int period = (int)Math.Ceiling((double)PeriodFrames * InternalRate / SampleRate);
-        int target = Math.Min(period * 2, MaxTargetSamples);
-        _buffer = new DriftCompensatingBuffer(InternalRate, SampleRate, target, target * 2);
+        int target = Math.Min(period * 2, InitialTargetLimit);
+        _buffer = new DriftCompensatingBuffer(InternalRate, SampleRate, target, MaxTargetSamples);
         // 始めに 1 周期分の無音を入れておく。
         Fill(Math.Min(PeriodFrames, BufferFrames));
     }
