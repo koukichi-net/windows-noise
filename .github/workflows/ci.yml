@@ -35,6 +35,7 @@ jobs:
         with:
           name: WindowsNoise-win-x64
           path: publish/
+      - run: ./tools/check-start.ps1 -App publish/WindowsNoise/WindowsNoise.exe
 
   cable:
     runs-on: windows-latest
