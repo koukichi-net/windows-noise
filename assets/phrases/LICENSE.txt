@@ -1,0 +1,15 @@
+このフォルダーの音声(*.wav)は、docs/spec/radio-phrases.json の文を、Open JTalk と
+次の音声データで読み上げ、無音の切り詰め、標本化周波数の変換、音量の調整をしたものです。
+
+  HTS Voice "NIT ATR503 M001" (hts-voice-nitech-jp-atr503-m001 1.05)
+  Copyright (c) 2003-2012  Nagoya Institute of Technology, Department of Computer Science
+                2003-2008  Tokyo Institute of Technology, Interdisciplinary Graduate School of
+                           Science and Engineering
+  Creative Commons Attribution 3.0 (CC BY 3.0)
+  https://creativecommons.org/licenses/by/3.0/
+
+音声合成エンジン Open JTalk (https://open-jtalk.sourceforge.net) は修正 BSD ライセンスです。
+このリポジトリとアプリには、Open JTalk の本体も音声データの本体も含まれていません。
+
+The recordings in this folder were generated with Open JTalk and the HTS voice above, then
+trimmed, resampled and level-adjusted. The voice is licensed under CC BY 3.0.

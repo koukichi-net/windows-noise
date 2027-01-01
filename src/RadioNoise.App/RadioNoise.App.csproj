@@ -37,4 +37,8 @@
   <ItemGroup>
     <Content Include="Assets\*.ico" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\..\assets\phrases\*.*" Link="phrases\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\docs\spec\radio-phrases.json" Link="phrases\radio-phrases.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

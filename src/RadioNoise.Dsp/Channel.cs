@@ -18,17 +18,17 @@ internal sealed class Channel
     private double _secondDoppler;
     private int _control, _position;
 
-    public Channel(double fs, Rng rng)
+    public Channel(double fs, Rng rng, PhraseSource phrases)
     {
         _fs = fs;
         _rng = rng;
         _fading = new Fading(rng);
         _secondPath = new RayleighProcess(rng);
         _impulses = new ImpulseNoise(fs, rng);
-        Interferer1 = new Interferer(fs, rng);
-        Interferer2 = new Interferer(fs, rng);
-        EventInterferer = new Interferer(fs, rng);
-        DoublingInterferer = new Interferer(fs, rng);
+        Interferer1 = new Interferer(fs, rng, phrases);
+        Interferer2 = new Interferer(fs, rng, phrases);
+        EventInterferer = new Interferer(fs, rng, phrases);
+        DoublingInterferer = new Interferer(fs, rng, phrases);
         _interferers = [Interferer1, Interferer2, EventInterferer, DoublingInterferer];
         _amplitude = _multipath = new Smoothed(fs, 0);
         _delay = new Smoothed(fs, 48, 30);

@@ -41,6 +41,8 @@
                     <TextBlock Text="{l:Text Key=Settings_Cable}" TextWrapping="Wrap" />
                     <HyperlinkButton Content="www.vb-cable.com" NavigateUri="https://www.vb-cable.com" Padding="0" />
                     <TextBlock Text="{l:Text Key=Settings_Libraries}" TextWrapping="Wrap" />
+                    <TextBlock Text="{l:Text Key=Settings_Voice}" TextWrapping="Wrap" />
+                    <HyperlinkButton Content="CC BY 3.0" NavigateUri="https://creativecommons.org/licenses/by/3.0/" Padding="0" />
                 </StackPanel>
             </Grid>
         </StackPanel>

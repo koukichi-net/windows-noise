@@ -9,4 +9,8 @@
     <ProjectReference Include="..\RadioNoise.Dsp\RadioNoise.Dsp.csproj" />
     <InternalsVisibleTo Include="RadioNoise.Dsp.Tests" />
   </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\..\assets\phrases\*.*" Link="phrases\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\docs\spec\radio-phrases.json" Link="phrases\radio-phrases.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

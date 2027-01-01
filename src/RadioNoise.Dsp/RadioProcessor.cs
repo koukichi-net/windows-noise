@@ -21,6 +21,8 @@ public sealed class RadioProcessor
     private readonly SituationDirector _situation;
     private readonly Rng _eventRng;
     private readonly PseudoVoice _testVoice;
+    private readonly PhraseSource _phrases;
+    private readonly ulong _deckSeed;
     private readonly float[] _inputDelay = new float[MaxDelay];
     private readonly double _fadeStep;
 
@@ -45,7 +47,7 @@ public sealed class RadioProcessor
     private int _scenarioNow = -1;
     private int _scenarioRequest, _doublingRequest;
     private bool _doublingDown, _doublingWasDown, _batteryRequested;
-
+    private PhraseDeck? _pendingDeck;
 
     public RadioProcessor(int sampleRate = 48000, ulong seed = 0)
     {
@@ -56,13 +58,17 @@ public sealed class RadioProcessor
         var rng = new Rng(seed);
         _keying = new KeyingController(_fs, rng);
         _transmitter = new Transmitter(_fs, rng);
-        _channel = new Channel(_fs, rng);
+        _phrases = new PhraseSource(seed ^ 0xE7037ED1A0B428DB);
+        _deckSeed = seed ^ 0x8EBC6AF09C88C6E3;
+        _channel = new Channel(_fs, rng, _phrases);
         _receiver = new Receiver(_fs);
         _output = new OutputStage(_fs);
         _eventRng = new Rng(seed ^ 0xA0761D6478BD642F);
         _situation = new SituationDirector(_eventRng);
         _testVoice = new PseudoVoice(_fs, new Rng(seed ^ 0x5DEECE66D));
         _fadeStep = 1000.0 / (ModeFadeMs * _fs);
+        // シナリオの一覧を、音声スレッドで初めて使うときに作らせない。
+        System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(Scenario).TypeHandle);
         _mode = _current.Mode;
         Apply(_current, snap: true);
         _receiver.Reset();
@@ -86,6 +92,9 @@ public sealed class RadioProcessor
     /// <summary>次の <see cref="Process"/> から使うパラメーターを渡す。</summary>
     public void SetParameters(RadioParameters p) => Volatile.Write(ref _pending, p.Clamped());
 
+    /// <summary>他局の声に使うフレーズを渡す。渡すまでは、言葉のない疑似音声で代用する。</summary>
+    public void SetPhraseBank(PhraseBank bank) => Volatile.Write(ref _pendingDeck, new PhraseDeck(bank, _deckSeed));
+
     public void SetPttPressed(bool pressed)
     {
         if (pressed && !Volatile.Read(ref _pttDown))
@@ -107,7 +116,7 @@ public sealed class RadioProcessor
     /// <summary>押している間、別の局との同時送信を発生させる。</summary>
     public void SetDoublingPressed(bool pressed) => Volatile.Write(ref _doublingDown, pressed);
 
-    /// <summary>同時送信を一定時間だけ発生させる(画面のボタン用)。</summary>
+    /// <summary>同時送信を 1 回だけ発生させる(画面のボタン用)。フレーズを 1 つ流す。疑似音声なら指定した長さだけ流す。</summary>
     public void TriggerDoubling(double seconds = 1.5) => Volatile.Write(ref _doublingRequest, (int)(seconds * _fs));
 
     /// <summary>電池切れの演出を始める、または解除する。</summary>
@@ -165,6 +174,9 @@ public sealed class RadioProcessor
 
     private void ReadControls()
     {
+        if (Volatile.Read(ref _pendingDeck) is { } deck)
+            _phrases.Deck = deck;
+
         if (Volatile.Read(ref _resetRequested))
         {
             Volatile.Write(ref _resetRequested, false);
@@ -227,6 +239,7 @@ public sealed class RadioProcessor
             return;
         var spec = _spec = ModeSpec.For(p.Mode);
         _situation.Apply(p);
+        _phrases.Categories = p.ActivePhrases;
         _keying.Apply(p);
         _transmitter.Apply(p, spec, snap);
         _channel.Apply(p, spec, snap);
@@ -238,14 +251,26 @@ public sealed class RadioProcessor
         _dryDelay = _lookahead + processing;
     }
 
+    /// <summary>
+    /// 割り込む局の周波数のずれ。SSB ではずれた分だけ声の高さが変わり、言葉が聞き取れなくなるので、
+    /// 相手が同調し直した程度の小さなずれにする。
+    /// </summary>
+    private double VoiceOffset(double min, double max)
+    {
+        if (_current.Mode == RadioMode.Ssb)
+            (min, max) = (20, 150);
+        return _eventRng.Range(min, max) * (_eventRng.NextDouble() < 0.5 ? -1 : 1);
+    }
+
     private void StartDoubling(double seconds)
     {
-        double offset = _eventRng.Range(300, 1500) * (_eventRng.NextDouble() < 0.5 ? -1 : 1);
+        double offset = VoiceOffset(300, 1500);
         _channel.DoublingInterferer.Trigger(new InterfererSettings(
             Kind: _spec.IsFm ? InterfererKind.VoiceFm : InterfererKind.VoiceAm,
             DesiredToUndesiredDb: _current.DoublingDuDb + _eventRng.Range(-3, 3),
             OffsetHz: offset,
-            IndependentFading: true), _spec, _current.DopplerHz, seconds);
+            IndependentFading: true,
+            SuppressedCarrier: _current.Mode == RadioMode.Ssb), _spec, _current.DopplerHz, seconds);
     }
 
     private void StartEvent(RandomEvent e)
@@ -262,7 +287,8 @@ public sealed class RadioProcessor
                 _channel.EventInterferer.Trigger(new InterfererSettings(
                     Kind: _spec.IsFm ? InterfererKind.VoiceFm : InterfererKind.VoiceAm,
                     DesiredToUndesiredDb: _eventRng.Range(0, 6),
-                    OffsetHz: _eventRng.Range(-400, 400)), _spec, _current.DopplerHz, _eventRng.Range(1, 3));
+                    OffsetHz: VoiceOffset(0, 400),
+                    SuppressedCarrier: _current.Mode == RadioMode.Ssb), _spec, _current.DopplerHz, _eventRng.Range(1, 3));
                 break;
             case RandomEvent.Beat:
                 _channel.EventInterferer.Trigger(new InterfererSettings(

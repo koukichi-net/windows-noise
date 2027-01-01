@@ -58,7 +58,7 @@
   <data name="Home_Effects" xml:space="preserve"><value>Effects</value></data>
   <data name="Home_Scenario" xml:space="preserve"><value>Scenario</value></data>
   <data name="Home_Doubling" xml:space="preserve"><value>Another station talks over</value></data>
-  <data name="Home_DoublingHelp" xml:space="preserve"><value>Simulates another station transmitting on the same frequency for 1.5 seconds.</value></data>
+  <data name="Home_DoublingHelp" xml:space="preserve"><value>Simulates another station transmitting on the same frequency. Plays one stock radio phrase in Japanese.</value></data>
   <data name="Home_Battery" xml:space="preserve"><value>Low battery</value></data>
   <data name="Home_BatteryHelp" xml:space="preserve"><value>The battery drains as you transmit until the radio stops working. Press again to restore it.</value></data>
   <data name="Scenario_MovingAway" xml:space="preserve"><value>Moving away</value></data>
@@ -273,4 +273,15 @@
   <data name="Common_On" xml:space="preserve"><value>On</value></data>
   <data name="Common_Off" xml:space="preserve"><value>Off</value></data>
   <data name="Devices_Choose" xml:space="preserve"><value>Choose a device</value></data>
+  <data name="Detail_OtherVoices" xml:space="preserve"><value>Other stations</value></data>
+  <data name="Detail_OtherVoicesHelp" xml:space="preserve"><value>The voices heard in interference, break-ins and doubling. The categories below are used when “Match the preset” is off.</value></data>
+  <data name="P_OtherVoices" xml:space="preserve"><value>What they say</value></data>
+  <data name="O_OtherVoices_Phrases" xml:space="preserve"><value>Stock radio phrases (Japanese)</value></data>
+  <data name="O_OtherVoices_Pseudo" xml:space="preserve"><value>Wordless voice</value></data>
+  <data name="P_PhrasesFollowPreset" xml:space="preserve"><value>Match the preset</value></data>
+  <data name="P_PhraseGeneral" xml:space="preserve"><value>Business radio phrases</value></data>
+  <data name="P_PhraseAmateur" xml:space="preserve"><value>Amateur radio phrases</value></data>
+  <data name="P_PhraseMilitary" xml:space="preserve"><value>Military-style phrases</value></data>
+  <data name="P_PhraseAviation" xml:space="preserve"><value>Aviation phrases</value></data>
+  <data name="Settings_Voice" xml:space="preserve"><value>Other stations were synthesized with Open JTalk (modified BSD license) and the voice “HTS Voice NIT ATR503 M001”, then level-adjusted. Voice by Nagoya Institute of Technology and Tokyo Institute of Technology, licensed under CC BY 3.0.</value></data>
 </root>

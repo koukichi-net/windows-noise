@@ -150,6 +150,11 @@ try {
         if (-not [Native.Window]::IsWindowVisible($handle)) { throw 'The window did not come back' }
         Stop-App $process
     }
+
+    # 他局の声のフレーズを、起動のたびに全部読み込めていること。
+    $phrases = @(Get-ChildItem (Join-Path (Split-Path $App) 'phrases') -Filter *.wav).Count
+    $loads = @(Get-ChildItem (Join-Path $data 'logs') | Select-String 'phrases' | ForEach-Object Line)
+    if ($phrases -eq 0 -or -not $loads -or ($loads -notmatch " Phrases: $phrases$")) { throw 'The phrases were not loaded' }
 }
 finally {
     Show-Log

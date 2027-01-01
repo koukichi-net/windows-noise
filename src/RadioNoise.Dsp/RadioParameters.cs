@@ -12,6 +12,9 @@ public enum SquelchTail { None, Short, Standard, Long, Custom }
 
 public enum InterfererKind { None, VoiceFm, VoiceAm, Carrier, SweepingCarrier }
 
+/// <summary>他局の声の中身(仕様 5.12 節)。</summary>
+public enum OtherVoices { Phrases, Pseudo }
+
 /// <summary>混信波 1 つ分の設定(仕様 5.6 節)。</summary>
 public sealed record InterfererParameters
 {
@@ -93,6 +96,16 @@ public sealed record RadioParameters
     public InterfererParameters Interferer1 { get; init; } = new();
     public InterfererParameters Interferer2 { get; init; } = new();
 
+    // 他局の声(5.12 節)
+    public OtherVoices OtherVoices { get; init; } = OtherVoices.Phrases;
+    /// <summary>true ならプリセットの分類、false なら利用者が選んだ分類を使う。</summary>
+    public bool PhrasesFollowPreset { get; init; } = true;
+    public PhraseCategories PresetPhrases { get; init; } = PhraseCategories.General;
+    public bool PhraseGeneral { get; init; } = true;
+    public bool PhraseAmateur { get; init; } = true;
+    public bool PhraseMilitary { get; init; } = true;
+    public bool PhraseAviation { get; init; } = true;
+
     // 追加の工夫(7 章)
     public bool ScenarioRepeat { get; init; }
     /// <summary>シナリオの時計を待機中も進めるか。既定では送信中だけ進む。</summary>
@@ -123,6 +136,14 @@ public sealed record RadioParameters
     public double SpeakerDriveDb { get; init; } = 3;
     public double DryMixPercent { get; init; }
     public double OutputGainDb { get; init; }
+
+    /// <summary>実際に流すフレーズの分類。None なら疑似音声を使う。</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public PhraseCategories ActivePhrases =>
+        OtherVoices != OtherVoices.Phrases ? PhraseCategories.None
+        : PhrasesFollowPreset ? PresetPhrases
+        : (PhraseGeneral ? PhraseCategories.General : 0) | (PhraseAmateur ? PhraseCategories.Amateur : 0) |
+          (PhraseMilitary ? PhraseCategories.Military : 0) | (PhraseAviation ? PhraseCategories.Aviation : 0);
 
     /// <summary>信号の強さに対応する CNR(dB)。</summary>
     [System.Text.Json.Serialization.JsonIgnore]

@@ -16,6 +16,8 @@
 3. ボイスチャットアプリの入力デバイスを「CABLE Output」にし、ノイズ抑制、エコー除去、自動音量調整を切ります。
 4. 「開始」を押し、プリセットを選んで話します。
 
+「他局が割り込む」を押すと、「感度ありますか、どうぞ」のような無線の定型フレーズを 1 つ流します。混信や偶発イベントの声も同じです。フレーズの分類はプリセットに合わせて変わり、「詳細調整」で選ぶこともできます。
+
 「テスト送信」と「モニター」を使うと、相手にどう聞こえるかを自分のヘッドホンで確かめられます。
 
 ### ゲームで使うとき
@@ -53,6 +55,12 @@ dotnet run --project src/RadioNoise.Cli -c Release -- bench
 | `src/RadioNoise.Audio` | WASAPI の入出力、キー入力の監視、通知領域のアイコン |
 | `src/RadioNoise.App` | WinUI 3 の画面 |
 | `src/RadioNoise.Cli` | WAV ファイルの処理と負荷の計測 |
+
+他局の声の文は [docs/spec/radio-phrases.json](docs/spec/radio-phrases.json) にあります。変えたら `tools/generate-phrases.sh`(Ubuntu と Open JTalk が必要)で音声を作り直します。
+
+## 他局の声のライセンス
+
+`assets/phrases` の音声は、[Open JTalk](https://open-jtalk.sourceforge.net)(修正 BSD ライセンス)と音声データ「HTS Voice NIT ATR503 M001」で合成し、音量などを調整したものです。音声データの著作者は名古屋工業大学と東京工業大学で、ライセンスは [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) です。詳しくは [LICENSE.txt](assets/phrases/LICENSE.txt) を見てください。
 
 ## 文書
 

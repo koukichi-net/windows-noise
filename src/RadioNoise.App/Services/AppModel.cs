@@ -30,6 +30,7 @@ public sealed partial class AppModel : ObservableObject, IDisposable
         Engine.StatusChanged += status => _dispatcher.TryEnqueue(() => OnStatusChanged(status));
         Devices.Changed += (_, _) => _dispatcher.TryEnqueue(RefreshDevices);
         Engine.Processor.SetParameters(settings.Parameters);
+        LoadPhrases();
         Engine.SetMonitorGain(settings.MonitorGainDb);
         _hotkeys = new HotkeyListener(OnHotkey);
         ApplyHotkeys();
@@ -39,6 +40,21 @@ public sealed partial class AppModel : ObservableObject, IDisposable
         ApplyDevices();
         UpdateStatusTexts();
     }
+
+    /// <summary>他局の声を読み込む。読めなければ、言葉のない疑似音声のまま動かす。</summary>
+    private void LoadPhrases() => Task.Run(() =>
+    {
+        try
+        {
+            var bank = PhraseBank.Load(Path.Combine(AppContext.BaseDirectory, "phrases"));
+            Engine.Processor.SetPhraseBank(bank);
+            _log.Write($"Phrases: {bank.Count}");
+        }
+        catch (Exception e)
+        {
+            _log.Write($"Cannot load phrases: {e.Message}");
+        }
+    });
 
     public AudioDevices Devices { get; }
 

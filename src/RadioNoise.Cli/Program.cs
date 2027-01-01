@@ -29,6 +29,7 @@ static int Usage()
         使い方:
           radionoise process --in voice.wav --out result.wav --preset "車載(走行中)"
                              [--seed 1] [--set signal=40] [--ptt 0.5-3.0,4.0-6.5] [--scenario Tunnel]
+                             [--break-in 1.5,4.0]
           radionoise presets
           radionoise testsignal --out babble.wav [--seconds 10]
           radionoise bench [--seconds 60]
@@ -56,7 +57,7 @@ static double Number(string text) => double.Parse(text, CultureInfo.InvariantCul
 
 static int ProcessFile(string[] args)
 {
-    var options = Options(args, "--in", "--out", "--preset", "--seed", "--set", "--ptt", "--scenario");
+    var options = Options(args, "--in", "--out", "--preset", "--seed", "--set", "--ptt", "--scenario", "--break-in");
     string Required(string name) => options.TryGetValue(name, out var v) ? v[^1] : throw new ArgumentException($"{name} が必要です。");
 
     var parameters = RadioParameters.Default;
@@ -93,6 +94,7 @@ static int ProcessFile(string[] args)
 
     ulong seed = options.TryGetValue("--seed", out var s) ? ulong.Parse(s[^1], CultureInfo.InvariantCulture) : 1;
     var processor = new RadioProcessor(SampleRate, seed);
+    processor.SetPhraseBank(LoadPhrases());
     processor.SetParameters(parameters);
     processor.Reset();
     if (options.TryGetValue("--scenario", out var scenario))
@@ -102,6 +104,11 @@ static int ProcessFile(string[] args)
         processor.StartScenario(id);
     }
 
+    // 他局が割り込む時刻(秒)
+    var breakIns = new Queue<double>(options.TryGetValue("--break-in", out var times)
+        ? times[^1].Split(',').Select(Number).Order()
+        : []);
+
     // 終了音とテールが入るよう、末尾に無音を足す。
     var padded = new float[input.Length + (int)(SampleRate * (2 + parameters.VoxHoldMs / 1000))];
     input.CopyTo(padded, 0);
@@ -110,12 +117,19 @@ static int ProcessFile(string[] args)
     {
         int length = Math.Min(Block, padded.Length - n);
         double time = n / (double)SampleRate;
+        while (breakIns.Count > 0 && time >= breakIns.Peek())
+        {
+            breakIns.Dequeue();
+            processor.TriggerDoubling();
+        }
         processor.SetPttPressed(ptt.Any(r => time >= r.Start && time < r.End));
         processor.Process(padded.AsSpan(n, length), output.AsSpan(n, length));
     }
     WavFile.Write(Required("--out"), output);
     return 0;
 }
+
+static PhraseBank LoadPhrases() => PhraseBank.Load(Path.Combine(AppContext.BaseDirectory, "phrases"));
 
 static int ListPresets()
 {
@@ -147,10 +161,12 @@ static int Benchmark(string[] args)
     var voice = new float[blocks * Block];
     new PseudoVoice(SampleRate).Fill(voice);
     var output = new float[Block];
+    var phrases = LoadPhrases();
 
     void Measure(string name, RadioParameters p, bool silent)
     {
         var processor = new RadioProcessor(SampleRate, 1);
+        processor.SetPhraseBank(phrases);
         processor.SetParameters(p);
         processor.Reset();
         for (int i = 0; i < 300; i++)
