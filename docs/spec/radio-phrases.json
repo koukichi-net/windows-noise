@@ -1,0 +1,522 @@
+{
+ "schemaVersion": 1,
+ "language": "ja-JP",
+ "voices": [
+  {
+   "id": 0,
+   "speed": 1.15,
+   "halfTone": 0.0,
+   "alpha": 0.55
+  },
+  {
+   "id": 1,
+   "speed": 1.25,
+   "halfTone": -2.0,
+   "alpha": 0.58
+  },
+  {
+   "id": 2,
+   "speed": 1.05,
+   "halfTone": 1.5,
+   "alpha": 0.52
+  },
+  {
+   "id": 3,
+   "speed": 1.2,
+   "halfTone": -3.5,
+   "alpha": 0.6
+  }
+ ],
+ "phrases": [
+  {
+   "id": "g01",
+   "category": "general",
+   "text": "こちら本部、移動1、応答願います、どうぞ",
+   "reading": "こちらほんぶ、いどういち、おうとうねがいます、どうぞ",
+   "voice": 0
+  },
+  {
+   "id": "g02",
+   "category": "general",
+   "text": "移動1です、感度良好です、どうぞ",
+   "reading": "いどういちです、かんどりょうこうです、どうぞ",
+   "voice": 1
+  },
+  {
+   "id": "g03",
+   "category": "general",
+   "text": "了解しました、どうぞ",
+   "reading": "りょうかいしました、どうぞ",
+   "voice": 2
+  },
+  {
+   "id": "g04",
+   "category": "general",
+   "text": "了解、以上",
+   "reading": "りょうかい、いじょう",
+   "voice": 3
+  },
+  {
+   "id": "g05",
+   "category": "general",
+   "text": "もう一度お願いします、どうぞ",
+   "reading": "もういちどおねがいします、どうぞ",
+   "voice": 0
+  },
+  {
+   "id": "g06",
+   "category": "general",
+   "text": "感度ありますか、どうぞ",
+   "reading": "かんどありますか、どうぞ",
+   "voice": 1
+  },
+  {
+   "id": "g07",
+   "category": "general",
+   "text": "メリット5、どうぞ",
+   "reading": "メリットファイブ、どうぞ",
+   "voice": 2
+  },
+  {
+   "id": "g08",
+   "category": "general",
+   "text": "現在位置を知らせてください、どうぞ",
+   "reading": "げんざいいちをしらせてください、どうぞ",
+   "voice": 3
+  },
+  {
+   "id": "g09",
+   "category": "general",
+   "text": "ただいま移動中です、どうぞ",
+   "reading": "ただいまいどうちゅうです、どうぞ",
+   "voice": 0
+  },
+  {
+   "id": "g10",
+   "category": "general",
+   "text": "現場に到着しました、どうぞ",
+   "reading": "げんばにとうちゃくしました、どうぞ",
+   "voice": 1
+  },
+  {
+   "id": "g11",
+   "category": "general",
+   "text": "しばらくお待ちください",
+   "reading": "しばらくおまちください",
+   "voice": 2
+  },
+  {
+   "id": "g12",
+   "category": "general",
+   "text": "これより戻ります、以上",
+   "reading": "これよりもどります、いじょう",
+   "voice": 3
+  },
+  {
+   "id": "g13",
+   "category": "general",
+   "text": "各局、各局、こちらは本部です",
+   "reading": "かくきょく、かくきょく、こちらはほんぶです",
+   "voice": 0
+  },
+  {
+   "id": "g14",
+   "category": "general",
+   "text": "本日は晴天なり、本日は晴天なり",
+   "reading": "ほんじつはせいてんなり、ほんじつはせいてんなり",
+   "voice": 1
+  },
+  {
+   "id": "g15",
+   "category": "general",
+   "text": "ただいま試験電波発射中",
+   "reading": "ただいましけんでんぱはっしゃちゅう",
+   "voice": 2
+  },
+  {
+   "id": "g16",
+   "category": "general",
+   "text": "訂正します",
+   "reading": "ていせいします",
+   "voice": 3
+  },
+  {
+   "id": "g17",
+   "category": "general",
+   "text": "その通りです、どうぞ",
+   "reading": "そのとおりです、どうぞ",
+   "voice": 0
+  },
+  {
+   "id": "g18",
+   "category": "general",
+   "text": "聞き取れません、ゆっくりお願いします、どうぞ",
+   "reading": "ききとれません、ゆっくりおねがいします、どうぞ",
+   "voice": 1
+  },
+  {
+   "id": "g19",
+   "category": "general",
+   "text": "移動2、移動2、こちら本部、どうぞ",
+   "reading": "いどうに、いどうに、こちらほんぶ、どうぞ",
+   "voice": 2
+  },
+  {
+   "id": "g20",
+   "category": "general",
+   "text": "作業完了しました、どうぞ",
+   "reading": "さぎょうかんりょうしました、どうぞ",
+   "voice": 3
+  },
+  {
+   "id": "g21",
+   "category": "general",
+   "text": "待機してください、どうぞ",
+   "reading": "たいきしてください、どうぞ",
+   "voice": 0
+  },
+  {
+   "id": "g22",
+   "category": "general",
+   "text": "電波が弱いです、場所を変えてください、どうぞ",
+   "reading": "でんぱがよわいです、ばしょをかえてください、どうぞ",
+   "voice": 1
+  },
+  {
+   "id": "g23",
+   "category": "general",
+   "text": "こちらは異常ありません、どうぞ",
+   "reading": "こちらはいじょうありません、どうぞ",
+   "voice": 2
+  },
+  {
+   "id": "g24",
+   "category": "general",
+   "text": "通信を終わります、以上",
+   "reading": "つうしんをおわります、いじょう",
+   "voice": 3
+  },
+  {
+   "id": "g25",
+   "category": "general",
+   "text": "本部了解",
+   "reading": "ほんぶりょうかい",
+   "voice": 0
+  },
+  {
+   "id": "a01",
+   "category": "amateur",
+   "text": "CQ、CQ、CQ、こちらは移動局です。お聞きの局がありましたら、応答願います、どうぞ",
+   "reading": "シーキュー、シーキュー、シーキュー、こちらはいどうきょくです。おききのきょくがありましたら、おうとうねがいます、どうぞ",
+   "voice": 0
+  },
+  {
+   "id": "a02",
+   "category": "amateur",
+   "text": "この周波数、お使いでしょうか",
+   "reading": "このしゅうはすう、おつかいでしょうか",
+   "voice": 1
+  },
+  {
+   "id": "a03",
+   "category": "amateur",
+   "text": "こちらからは59をお送りします、どうぞ",
+   "reading": "こちらからはファイブナインをおおくりします、どうぞ",
+   "voice": 2
+  },
+  {
+   "id": "a04",
+   "category": "amateur",
+   "text": "QSL、了解しました",
+   "reading": "キューエスエル、りょうかいしました",
+   "voice": 3
+  },
+  {
+   "id": "a05",
+   "category": "amateur",
+   "text": "QRZ、どちらかお呼びでしたか",
+   "reading": "キューアールゼット、どちらかおよびでしたか",
+   "voice": 0
+  },
+  {
+   "id": "a06",
+   "category": "amateur",
+   "text": "周波数を変更します、QSYします",
+   "reading": "しゅうはすうをへんこうします、キューエスワイします",
+   "voice": 1
+  },
+  {
+   "id": "a07",
+   "category": "amateur",
+   "text": "ブレイク、ブレイク",
+   "reading": "ブレイク、ブレイク",
+   "voice": 2
+  },
+  {
+   "id": "a08",
+   "category": "amateur",
+   "text": "QSBがあります、もう一度お願いします",
+   "reading": "キューエスビーがあります、もういちどおねがいします",
+   "voice": 3
+  },
+  {
+   "id": "a09",
+   "category": "amateur",
+   "text": "信号強く入っています、どうぞ",
+   "reading": "しんごうつよくはいっています、どうぞ",
+   "voice": 0
+  },
+  {
+   "id": "a10",
+   "category": "amateur",
+   "text": "マイクをお返しします、どうぞ",
+   "reading": "マイクをおかえしします、どうぞ",
+   "voice": 1
+  },
+  {
+   "id": "a11",
+   "category": "amateur",
+   "text": "ありがとうございました、73、さようなら",
+   "reading": "ありがとうございました、セブンティースリー、さようなら",
+   "voice": 2
+  },
+  {
+   "id": "a12",
+   "category": "amateur",
+   "text": "了解です、スタンバイします",
+   "reading": "りょうかいです、スタンバイします",
+   "voice": 3
+  },
+  {
+   "id": "a13",
+   "category": "amateur",
+   "text": "コピーできませんでした、再送お願いします、どうぞ",
+   "reading": "コピーできませんでした、さいそうおねがいします、どうぞ",
+   "voice": 0
+  },
+  {
+   "id": "a14",
+   "category": "amateur",
+   "text": "QTHを教えてください、どうぞ",
+   "reading": "キューティーエイチをおしえてください、どうぞ",
+   "voice": 1
+  },
+  {
+   "id": "a15",
+   "category": "amateur",
+   "text": "こちらは固定局です、どうぞ",
+   "reading": "こちらはこていきょくです、どうぞ",
+   "voice": 2
+  },
+  {
+   "id": "a16",
+   "category": "amateur",
+   "text": "チェックインします、どうぞ",
+   "reading": "チェックインします、どうぞ",
+   "voice": 3
+  },
+  {
+   "id": "a17",
+   "category": "amateur",
+   "text": "ショートブレイクでお願いします",
+   "reading": "ショートブレイクでおねがいします",
+   "voice": 0
+  },
+  {
+   "id": "a18",
+   "category": "amateur",
+   "text": "お先に失礼します、各局、73",
+   "reading": "おさきにしつれいします、かくきょく、セブンティースリー",
+   "voice": 1
+  },
+  {
+   "id": "m01",
+   "category": "military",
+   "text": "感明送れ",
+   "reading": "かんめいおくれ",
+   "voice": 0
+  },
+  {
+   "id": "m02",
+   "category": "military",
+   "text": "感明よし、送れ",
+   "reading": "かんめいよし、おくれ",
+   "voice": 1
+  },
+  {
+   "id": "m03",
+   "category": "military",
+   "text": "了解、終わり",
+   "reading": "りょうかい、おわり",
+   "voice": 2
+  },
+  {
+   "id": "m04",
+   "category": "military",
+   "text": "現在地送れ",
+   "reading": "げんざいちおくれ",
+   "voice": 3
+  },
+  {
+   "id": "m05",
+   "category": "military",
+   "text": "異常なし、送れ",
+   "reading": "いじょうなし、おくれ",
+   "voice": 0
+  },
+  {
+   "id": "m06",
+   "category": "military",
+   "text": "しばらく待て",
+   "reading": "しばらくまて",
+   "voice": 1
+  },
+  {
+   "id": "m07",
+   "category": "military",
+   "text": "もう一度送れ",
+   "reading": "もういちどおくれ",
+   "voice": 2
+  },
+  {
+   "id": "m08",
+   "category": "military",
+   "text": "前進する、送れ",
+   "reading": "ぜんしんする、おくれ",
+   "voice": 3
+  },
+  {
+   "id": "m09",
+   "category": "military",
+   "text": "到着した、終わり",
+   "reading": "とうちゃくした、おわり",
+   "voice": 0
+  },
+  {
+   "id": "m10",
+   "category": "military",
+   "text": "待機せよ、送れ",
+   "reading": "たいきせよ、おくれ",
+   "voice": 1
+  },
+  {
+   "id": "m11",
+   "category": "military",
+   "text": "その通り、終わり",
+   "reading": "そのとおり、おわり",
+   "voice": 2
+  },
+  {
+   "id": "m12",
+   "category": "military",
+   "text": "こちら一号、二号、送れ",
+   "reading": "こちらいちごう、にごう、おくれ",
+   "voice": 3
+  },
+  {
+   "id": "v01",
+   "category": "aviation",
+   "text": "ラジャー",
+   "reading": "ラジャー",
+   "voice": 0
+  },
+  {
+   "id": "v02",
+   "category": "aviation",
+   "text": "スタンバイ",
+   "reading": "スタンバイ",
+   "voice": 1
+  },
+  {
+   "id": "v03",
+   "category": "aviation",
+   "text": "セイ アゲイン",
+   "reading": "セイ アゲイン",
+   "voice": 2
+  },
+  {
+   "id": "v04",
+   "category": "aviation",
+   "text": "レディオチェック",
+   "reading": "レディオチェック",
+   "voice": 3
+  },
+  {
+   "id": "v05",
+   "category": "aviation",
+   "text": "リーディング ユー ファイブ",
+   "reading": "リーディング ユー ファイブ",
+   "voice": 0
+  },
+  {
+   "id": "v06",
+   "category": "aviation",
+   "text": "ウィルコ",
+   "reading": "ウィルコ",
+   "voice": 1
+  },
+  {
+   "id": "v07",
+   "category": "aviation",
+   "text": "ネガティブ",
+   "reading": "ネガティブ",
+   "voice": 2
+  },
+  {
+   "id": "v08",
+   "category": "aviation",
+   "text": "アファーム",
+   "reading": "アファーム",
+   "voice": 3
+  },
+  {
+   "id": "v09",
+   "category": "aviation",
+   "text": "ゴー アヘッド",
+   "reading": "ゴー アヘッド",
+   "voice": 0
+  },
+  {
+   "id": "v10",
+   "category": "aviation",
+   "text": "クリアード フォー テイクオフ",
+   "reading": "クリアード フォー テイクオフ",
+   "voice": 1
+  },
+  {
+   "id": "v11",
+   "category": "aviation",
+   "text": "クリアード トゥー ランド",
+   "reading": "クリアード トゥー ランド",
+   "voice": 2
+  },
+  {
+   "id": "v12",
+   "category": "aviation",
+   "text": "コンタクト タワー",
+   "reading": "コンタクト タワー",
+   "voice": 3
+  },
+  {
+   "id": "v13",
+   "category": "aviation",
+   "text": "リクエスト クライム",
+   "reading": "リクエスト クライム",
+   "voice": 0
+  },
+  {
+   "id": "v14",
+   "category": "aviation",
+   "text": "アネイブル",
+   "reading": "アネイブル",
+   "voice": 1
+  },
+  {
+   "id": "v15",
+   "category": "aviation",
+   "text": "ホールド ショート",
+   "reading": "ホールド ショート",
+   "voice": 2
+  }
+ ]
+}
