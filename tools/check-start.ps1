@@ -17,7 +17,16 @@ if (-not $process.HasExited) { Start-Sleep 5; $process.Refresh() }
 $failure = if ($process.HasExited) { 'The app exited with code 0x{0:X8}' -f $process.ExitCode }
     elseif ($process.MainWindowHandle -eq 0) { 'The main window did not appear' }
     elseif (-not $process.Responding) { 'The app is not responding' }
+    elseif (Get-ChildItem (Join-Path $data 'logs') -ErrorAction SilentlyContinue | Select-String 'Unhandled' -Quiet) { 'The app reported an error' }
 Write-Host "Window: $($process.MainWindowHandle) '$($process.MainWindowTitle)'"
+if (-not $failure) {
+    # エラーの表示だけの画面と区別するため、アプリの画面の部品があるかも調べる。
+    Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+    $root = [System.Windows.Automation.AutomationElement]::FromHandle($process.MainWindowHandle)
+    $condition = New-Object System.Windows.Automation.PropertyCondition(
+        [System.Windows.Automation.AutomationElement]::AutomationIdProperty, 'Navigation')
+    if (-not $root.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $condition)) { $failure = 'The navigation was not shown' }
+}
 if (-not $process.HasExited) { $process.Kill(); $process.WaitForExit() }
 if ($failure) {
     Get-WinEvent -FilterHashtable @{ LogName = 'Application'; StartTime = $started } -ErrorAction SilentlyContinue |
