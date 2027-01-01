@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="LanguageCode" xml:space="preserve"><value>ja</value></data>
+  <data name="AppName" xml:space="preserve"><value>Windows Noise</value></data>
+  <data name="Nav_Home" xml:space="preserve"><value>ホーム</value></data>
+  <data name="Nav_Detail" xml:space="preserve"><value>詳細調整</value></data>
+  <data name="Nav_Devices" xml:space="preserve"><value>デバイス</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>設定</value></data>
+  <data name="Common_Reset" xml:space="preserve"><value>既定値に戻す</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>削除</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>閉じる</value></data>
+  <data name="Common_Start" xml:space="preserve"><value>開始</value></data>
+  <data name="Common_Stop" xml:space="preserve"><value>停止</value></data>
+  <data name="Engine_Stopped" xml:space="preserve"><value>停止中</value></data>
+  <data name="Engine_Starting" xml:space="preserve"><value>開始しています</value></data>
+  <data name="Engine_Running" xml:space="preserve"><value>動作中</value></data>
+  <data name="Engine_Stopping" xml:space="preserve"><value>停止しています</value></data>
+  <data name="Engine_WaitingForDevice" xml:space="preserve"><value>デバイスを待っています</value></data>
+  <data name="Engine_Failed" xml:space="preserve"><value>開始できませんでした</value></data>
+  <data name="Engine_StartButton" xml:space="preserve"><value>開始</value></data>
+  <data name="Engine_StopButton" xml:space="preserve"><value>停止</value></data>
+  <data name="Error_NoInput" xml:space="preserve"><value>マイクが見つかりません。接続を確かめるか、別のマイクを選んでください。</value></data>
+  <data name="Error_NoOutput" xml:space="preserve"><value>仮想マイクの出力先が見つかりません。VB-CABLE をインストールするか、出力先を選んでください。</value></data>
+  <data name="Error_MicrophoneDenied" xml:space="preserve"><value>Windows の設定で、デスクトップアプリのマイクの使用が許可されていません。</value></data>
+  <data name="Error_DeviceLost" xml:space="preserve"><value>使用中のデバイスが切断されました。接続し直すと自動で再開します。</value></data>
+  <data name="Error_DeviceBusy" xml:space="preserve"><value>別のアプリがデバイスを占有しています。そのアプリを閉じるか、別のデバイスを選んでください。</value></data>
+  <data name="Error_Unknown" xml:space="preserve"><value>音声デバイスを開けませんでした。</value></data>
+  <data name="Error_OpenPrivacy" xml:space="preserve"><value>マイクの設定を開く</value></data>
+  <data name="Error_OpenDevices" xml:space="preserve"><value>デバイスを選ぶ</value></data>
+  <data name="Device_DefaultMicrophone" xml:space="preserve"><value>Windows の既定のマイク</value></data>
+  <data name="Device_NotFound" xml:space="preserve"><value>見つかりません</value></data>
+  <data name="Home_Input" xml:space="preserve"><value>入力</value></data>
+  <data name="Home_Output" xml:space="preserve"><value>出力</value></data>
+  <data name="Home_SMeter" xml:space="preserve"><value>S メーター</value></data>
+  <data name="Home_Preset" xml:space="preserve"><value>プリセット</value></data>
+  <data name="Home_Modified" xml:space="preserve"><value>(変更あり)</value></data>
+  <data name="Home_PresetMenu" xml:space="preserve"><value>プリセットの操作</value></data>
+  <data name="Home_Revert" xml:space="preserve"><value>変更を元に戻す</value></data>
+  <data name="Home_SavePreset" xml:space="preserve"><value>名前を付けて保存</value></data>
+  <data name="Home_DeletePreset" xml:space="preserve"><value>このプリセットを削除</value></data>
+  <data name="Home_DeleteConfirm" xml:space="preserve"><value>「{0}」を削除します。元には戻せません。</value></data>
+  <data name="Home_PresetName" xml:space="preserve"><value>プリセットの名前</value></data>
+  <data name="Home_Import" xml:space="preserve"><value>ファイルから読み込む</value></data>
+  <data name="Home_Export" xml:space="preserve"><value>ファイルに書き出す</value></data>
+  <data name="Home_FileError" xml:space="preserve"><value>ファイルを読み書きできませんでした</value></data>
+  <data name="Home_FileErrorHelp" xml:space="preserve"><value>このアプリのプリセットのファイルか、保存先に書き込めるかを確かめてください。</value></data>
+  <data name="Home_Test" xml:space="preserve"><value>音の確認</value></data>
+  <data name="Home_TestTransmit" xml:space="preserve"><value>テスト送信(3 秒)</value></data>
+  <data name="Home_TestHelp" xml:space="preserve"><value>マイクを使わずに、内蔵の声に似た音を送信します。モニターをオンにすると、加工後の音を自分のヘッドホンで聞けます。</value></data>
+  <data name="Home_Monitor" xml:space="preserve"><value>モニター</value></data>
+  <data name="Home_Simple" xml:space="preserve"><value>簡易調整</value></data>
+  <data name="Home_Effects" xml:space="preserve"><value>演出</value></data>
+  <data name="Home_Scenario" xml:space="preserve"><value>状況の変化</value></data>
+  <data name="Home_Doubling" xml:space="preserve"><value>他局が割り込む</value></data>
+  <data name="Home_DoublingHelp" xml:space="preserve"><value>同じ周波数でほかの局が同時に送信した状態を 1.5 秒間再現します。</value></data>
+  <data name="Home_Battery" xml:space="preserve"><value>電池切れ</value></data>
+  <data name="Home_BatteryHelp" xml:space="preserve"><value>送信するたびに電池が減り、声が弱くなって最後は送信できなくなります。もう一度押すと元に戻ります。</value></data>
+  <data name="Scenario_MovingAway" xml:space="preserve"><value>だんだん遠ざかる</value></data>
+  <data name="Scenario_Approaching" xml:space="preserve"><value>だんだん近づく</value></data>
+  <data name="Scenario_Tunnel" xml:space="preserve"><value>トンネルに入って出る</value></data>
+  <data name="Scenario_UrbanCanyon" xml:space="preserve"><value>ビル街を走る</value></data>
+  <data name="Scenario_Mountains" xml:space="preserve"><value>山道を走る</value></data>
+  <data name="Tx_Idle" xml:space="preserve"><value>待機中</value></data>
+  <data name="Tx_RampUp" xml:space="preserve"><value>送信中</value></data>
+  <data name="Tx_StartTone" xml:space="preserve"><value>送信中(開始音)</value></data>
+  <data name="Tx_Talking" xml:space="preserve"><value>送信中</value></data>
+  <data name="Tx_TimeoutTone" xml:space="preserve"><value>送信中(時間切れの警告音)</value></data>
+  <data name="Tx_EndTone" xml:space="preserve"><value>送信中(終了音)</value></data>
+  <data name="Tx_CarrierHold" xml:space="preserve"><value>送信中</value></data>
+  <data name="Tx_Tail" xml:space="preserve"><value>スケルチテール</value></data>
+  <data name="Squelch_Open" xml:space="preserve"><value>スケルチ 開</value></data>
+  <data name="Squelch_Closed" xml:space="preserve"><value>スケルチ 閉</value></data>
+  <data name="Notice_TimedOut" xml:space="preserve"><value>送信時間の上限に達しました。いったん話すのをやめるか、キーを離してください。</value></data>
+  <data name="Notice_Timeout" xml:space="preserve"><value>あと {0} 秒で送信が切れます。</value></data>
+  <data name="Notice_Battery" xml:space="preserve"><value>電池残量 {0} %</value></data>
+  <data name="Notice_BatteryDead" xml:space="preserve"><value>電池が切れました。送信をやめると少し回復します。</value></data>
+  <data name="Detail_Help" xml:space="preserve"><value>値はすぐに音へ反映されます。スライダーをダブルクリックすると既定値に戻ります。</value></data>
+  <data name="Detail_Interferer1" xml:space="preserve"><value>混信波 1</value></data>
+  <data name="Detail_Interferer2" xml:space="preserve"><value>混信波 2</value></data>
+  <data name="Section_Radio" xml:space="preserve"><value>方式と無線機</value></data>
+  <data name="Section_Radio_Help" xml:space="preserve"><value>変調の方式と、無線機のマイクやスピーカーによるこもった音。</value></data>
+  <data name="Section_Receiver" xml:space="preserve"><value>A. 受信機のノイズとスケルチ</value></data>
+  <data name="Section_Receiver_Help" xml:space="preserve"><value>電波が弱いほど「ザー」「プツプツ」というノイズが増え、さらに弱いと声が途切れます。</value></data>
+  <data name="Section_Propagation" xml:space="preserve"><value>B. 電波伝搬</value></data>
+  <data name="Section_Propagation_Help" xml:space="preserve"><value>移動や建物、電離層の影響で、音がバタバタと揺れたり、ゆっくり浮き沈みしたりします。</value></data>
+  <data name="Section_Noise" xml:space="preserve"><value>C. 外来雑音</value></data>
+  <data name="Section_Noise_Help" xml:space="preserve"><value>エンジンの「パリパリ」、電力線の「ジー」、雷の「バリッ」、スイッチの「プチッ」。</value></data>
+  <data name="Section_Interference" xml:space="preserve"><value>D. 混信</value></data>
+  <data name="Section_Interference_Help" xml:space="preserve"><value>ほかの局の声が重なったり、「ピー」「ヒュー」という音が混ざったりします。</value></data>
+  <data name="Section_Keying" xml:space="preserve"><value>E. 送信の開始と終了</value></data>
+  <data name="Section_Keying_Help" xml:space="preserve"><value>送信の前後に入るクリック、「ピッ」という音、スケルチが閉じるまでの「ザッ」。</value></data>
+  <data name="Section_Effects" xml:space="preserve"><value>演出</value></data>
+  <data name="Section_Effects_Help" xml:space="preserve"><value>状況の変化、ときどき起きる出来事、送信時間の制限。</value></data>
+  <data name="Section_Output" xml:space="preserve"><value>出力</value></data>
+  <data name="Section_Output_Help" xml:space="preserve"><value>加工前の声を混ぜる割合と、送り出す音量。</value></data>
+  <data name="P_Mode" xml:space="preserve"><value>方式</value></data>
+  <data name="P_ModulationDepthDb" xml:space="preserve"><value>変調の深さ</value></data>
+  <data name="P_InputGainDb" xml:space="preserve"><value>マイクの音量</value></data>
+  <data name="P_MicAgc" xml:space="preserve"><value>マイクの自動音量調整</value></data>
+  <data name="P_MicTone" xml:space="preserve"><value>マイクの音色</value></data>
+  <data name="P_SpeakerTone" xml:space="preserve"><value>スピーカーの音色</value></data>
+  <data name="P_SpeakerDriveDb" xml:space="preserve"><value>スピーカーの歪み</value></data>
+  <data name="P_Ctcss" xml:space="preserve"><value>CTCSS トーン</value></data>
+  <data name="P_CtcssHz" xml:space="preserve"><value>CTCSS の周波数</value></data>
+  <data name="P_CtcssLeak" xml:space="preserve"><value>CTCSS の漏れ音</value></data>
+  <data name="P_Alternator" xml:space="preserve"><value>車のオルタネーター音</value></data>
+  <data name="P_AlternatorLevelDb" xml:space="preserve"><value>オルタネーター音の大きさ</value></data>
+  <data name="P_TuningOffsetHz" xml:space="preserve"><value>周波数のずれ</value></data>
+  <data name="P_AgcReleaseMs" xml:space="preserve"><value>受信 AGC の戻り時間</value></data>
+  <data name="P_Signal" xml:space="preserve"><value>信号の強さ</value></data>
+  <data name="P_SquelchDepth" xml:space="preserve"><value>スケルチの深さ</value></data>
+  <data name="P_SquelchOpen" xml:space="preserve"><value>スケルチを開けたままにする</value></data>
+  <data name="P_ToneSquelch" xml:space="preserve"><value>トーンスケルチ</value></data>
+  <data name="P_DopplerHz" xml:space="preserve"><value>フェージングの速さ</value></data>
+  <data name="P_LineOfSight" xml:space="preserve"><value>見通しの良さ</value></data>
+  <data name="P_ShadowSigmaDb" xml:space="preserve"><value>遮蔽の深さ</value></data>
+  <data name="P_ShadowSeconds" xml:space="preserve"><value>遮蔽の周期</value></data>
+  <data name="P_QsbDepthDb" xml:space="preserve"><value>QSB(ゆっくりした浮き沈み)の深さ</value></data>
+  <data name="P_QsbPeriodSeconds" xml:space="preserve"><value>QSB の周期</value></data>
+  <data name="P_MultipathLevel" xml:space="preserve"><value>マルチパスの強さ</value></data>
+  <data name="P_MultipathDelayMs" xml:space="preserve"><value>マルチパスの遅れ</value></data>
+  <data name="P_MultipathDopplerHz" xml:space="preserve"><value>マルチパスの揺れの速さ</value></data>
+  <data name="P_NoiseAmount" xml:space="preserve"><value>外来雑音の量</value></data>
+  <data name="P_IgnitionDb" xml:space="preserve"><value>点火ノイズの大きさ</value></data>
+  <data name="P_IgnitionRpm" xml:space="preserve"><value>エンジンの回転数</value></data>
+  <data name="P_IgnitionCylinders" xml:space="preserve"><value>気筒数</value></data>
+  <data name="P_PowerLineDb" xml:space="preserve"><value>電力線ノイズの大きさ</value></data>
+  <data name="P_MainsHz" xml:space="preserve"><value>電源周波数</value></data>
+  <data name="P_StaticRate" xml:space="preserve"><value>空電(雷)の頻度</value></data>
+  <data name="P_StaticDb" xml:space="preserve"><value>空電の大きさ</value></data>
+  <data name="P_ContactRate" xml:space="preserve"><value>接点ノイズの頻度</value></data>
+  <data name="P_ContactDb" xml:space="preserve"><value>接点ノイズの大きさ</value></data>
+  <data name="P_InterferenceEnabled" xml:space="preserve"><value>混信を入れる</value></data>
+  <data name="P_Kind" xml:space="preserve"><value>種類</value></data>
+  <data name="P_DesiredToUndesiredDb" xml:space="preserve"><value>自局との強さの差(小さいほど混信が強い)</value></data>
+  <data name="P_OffsetHz" xml:space="preserve"><value>周波数の差</value></data>
+  <data name="P_Intermittent" xml:space="preserve"><value>断続する</value></data>
+  <data name="P_MeanOnSeconds" xml:space="preserve"><value>出ている時間の平均</value></data>
+  <data name="P_MeanOffSeconds" xml:space="preserve"><value>止まっている時間の平均</value></data>
+  <data name="P_IndependentFading" xml:space="preserve"><value>自局と別にフェージングさせる</value></data>
+  <data name="P_SweepRangeHz" xml:space="preserve"><value>動く範囲</value></data>
+  <data name="P_SweepRateHz" xml:space="preserve"><value>動く速さ</value></data>
+  <data name="P_Keying" xml:space="preserve"><value>送信の切り替え方</value></data>
+  <data name="P_VoxThresholdDb" xml:space="preserve"><value>VOX のしきい値</value></data>
+  <data name="P_VoxHoldMs" xml:space="preserve"><value>VOX の保持時間</value></data>
+  <data name="P_VoxLookaheadMs" xml:space="preserve"><value>VOX の先読み</value></data>
+  <data name="P_KeyClick" xml:space="preserve"><value>送信開始と終了のクリック</value></data>
+  <data name="P_KeyClickOffsetHz" xml:space="preserve"><value>クリックの周波数の跳び</value></data>
+  <data name="P_StartTone" xml:space="preserve"><value>開始音</value></data>
+  <data name="P_EndTone" xml:space="preserve"><value>終了音</value></data>
+  <data name="P_CustomEndToneHz" xml:space="preserve"><value>カスタム終了音の高さ</value></data>
+  <data name="P_CustomEndToneMs" xml:space="preserve"><value>カスタム終了音の長さ</value></data>
+  <data name="P_ToneLevelPercent" xml:space="preserve"><value>開始音と終了音の大きさ</value></data>
+  <data name="P_CarrierHoldMs" xml:space="preserve"><value>声の後の無音の長さ</value></data>
+  <data name="P_SquelchTail" xml:space="preserve"><value>スケルチテール(終了時のザッ)</value></data>
+  <data name="P_CustomTailMs" xml:space="preserve"><value>カスタムのテールの長さ</value></data>
+  <data name="P_TailLevelDb" xml:space="preserve"><value>テールの大きさ</value></data>
+  <data name="P_ScenarioRepeat" xml:space="preserve"><value>状況の変化を繰り返す</value></data>
+  <data name="P_ScenarioClockAlways" xml:space="preserve"><value>送信していない間も状況を進める</value></data>
+  <data name="P_EventFrequency" xml:space="preserve"><value>偶発的な出来事</value></data>
+  <data name="P_EventDropout" xml:space="preserve"><value>一瞬の途切れ</value></data>
+  <data name="P_EventLightning" xml:space="preserve"><value>近くの落雷</value></data>
+  <data name="P_EventBreakIn" xml:space="preserve"><value>他局の割り込み</value></data>
+  <data name="P_EventBeat" xml:space="preserve"><value>ビート音</value></data>
+  <data name="P_EventContact" xml:space="preserve"><value>接触不良</value></data>
+  <data name="P_TimeoutEnabled" xml:space="preserve"><value>送信時間を制限する</value></data>
+  <data name="P_TimeoutSeconds" xml:space="preserve"><value>送信時間の上限</value></data>
+  <data name="P_TimeoutWarning" xml:space="preserve"><value>切れる前に警告音を鳴らす</value></data>
+  <data name="P_TimeoutPenaltySeconds" xml:space="preserve"><value>次に送信できるまでの時間</value></data>
+  <data name="P_DoublingDuDb" xml:space="preserve"><value>割り込む局との強さの差</value></data>
+  <data name="P_DryMixPercent" xml:space="preserve"><value>加工前の声を混ぜる割合</value></data>
+  <data name="P_OutputGainDb" xml:space="preserve"><value>出力音量</value></data>
+  <data name="P_Speed" xml:space="preserve"><value>移動の速さ</value></data>
+  <data name="P_Interference" xml:space="preserve"><value>混信</value></data>
+  <data name="O_Mode_FmNarrow" xml:space="preserve"><value>FM ナロー(業務無線、特小)</value></data>
+  <data name="O_Mode_FmWide" xml:space="preserve"><value>FM ワイド(アマチュア無線)</value></data>
+  <data name="O_Mode_Am" xml:space="preserve"><value>AM(航空無線、CB)</value></data>
+  <data name="O_Mode_Ssb" xml:space="preserve"><value>SSB(短波)</value></data>
+  <data name="O_Keying_Vox" xml:space="preserve"><value>声で自動(VOX)</value></data>
+  <data name="O_Keying_PttHold" xml:space="preserve"><value>キーを押している間</value></data>
+  <data name="O_Keying_PttToggle" xml:space="preserve"><value>キーを押すたびに切り替え</value></data>
+  <data name="O_Keying_Always" xml:space="preserve"><value>常に送信</value></data>
+  <data name="O_StartTone_None" xml:space="preserve"><value>なし</value></data>
+  <data name="O_StartTone_Beep" xml:space="preserve"><value>ピッ</value></data>
+  <data name="O_StartTone_Quindar" xml:space="preserve"><value>クインダートーン</value></data>
+  <data name="O_StartTone_DataBurst" xml:space="preserve"><value>データ音</value></data>
+  <data name="O_EndTone_None" xml:space="preserve"><value>なし</value></data>
+  <data name="O_EndTone_Beep" xml:space="preserve"><value>ピッ</value></data>
+  <data name="O_EndTone_HighBeep" xml:space="preserve"><value>高いピッ</value></data>
+  <data name="O_EndTone_TwoToneDown" xml:space="preserve"><value>ピポッ(下がる)</value></data>
+  <data name="O_EndTone_TwoToneUp" xml:space="preserve"><value>ポピッ(上がる)</value></data>
+  <data name="O_EndTone_Quindar" xml:space="preserve"><value>クインダートーン</value></data>
+  <data name="O_EndTone_Custom" xml:space="preserve"><value>カスタム</value></data>
+  <data name="O_SquelchTail_None" xml:space="preserve"><value>なし</value></data>
+  <data name="O_SquelchTail_Short" xml:space="preserve"><value>短い</value></data>
+  <data name="O_SquelchTail_Standard" xml:space="preserve"><value>標準</value></data>
+  <data name="O_SquelchTail_Long" xml:space="preserve"><value>長い</value></data>
+  <data name="O_SquelchTail_Custom" xml:space="preserve"><value>カスタム</value></data>
+  <data name="O_EventFrequency_None" xml:space="preserve"><value>なし</value></data>
+  <data name="O_EventFrequency_Rare" xml:space="preserve"><value>まれ</value></data>
+  <data name="O_EventFrequency_Normal" xml:space="preserve"><value>ふつう</value></data>
+  <data name="O_EventFrequency_Frequent" xml:space="preserve"><value>多い</value></data>
+  <data name="O_Kind_None" xml:space="preserve"><value>なし</value></data>
+  <data name="O_Kind_VoiceFm" xml:space="preserve"><value>ほかの局の声(FM)</value></data>
+  <data name="O_Kind_VoiceAm" xml:space="preserve"><value>ほかの局の声(AM)</value></data>
+  <data name="O_Kind_Carrier" xml:space="preserve"><value>搬送波(ピー)</value></data>
+  <data name="O_Kind_SweepingCarrier" xml:space="preserve"><value>動く搬送波(ヒュー)</value></data>
+  <data name="Devices_NoCable" xml:space="preserve"><value>仮想マイクの出力先が見つかりません</value></data>
+  <data name="Devices_NoCableHelp" xml:space="preserve"><value>VB-CABLE をインストールして「再読み込み」を押すか、出力先を選んでください。手順は手引きにあります。</value></data>
+  <data name="Devices_Input" xml:space="preserve"><value>マイク</value></data>
+  <data name="Devices_Output" xml:space="preserve"><value>仮想マイクの出力先</value></data>
+  <data name="Devices_OutputHelp" xml:space="preserve"><value>VB-CABLE では「CABLE Input」を選びます。ボイスチャットアプリのマイクには「CABLE Output」を選びます。</value></data>
+  <data name="Devices_Refresh" xml:space="preserve"><value>再読み込み</value></data>
+  <data name="Devices_Guide" xml:space="preserve"><value>手引きを開く</value></data>
+  <data name="Devices_Monitor" xml:space="preserve"><value>モニターの出力先</value></data>
+  <data name="Devices_MonitorGain" xml:space="preserve"><value>モニターの音量(dB)</value></data>
+  <data name="Devices_MonitorHelp" xml:space="preserve"><value>加工後の音を自分のヘッドホンで聞きます。スピーカーで聞くと、その音をマイクが拾うので、ヘッドホンを使ってください。</value></data>
+  <data name="Devices_Raw" xml:space="preserve"><value>マイクの音声処理を通さない</value></data>
+  <data name="Devices_RawHelp" xml:space="preserve"><value>Windows やドライバーのノイズ抑制などを避けます。対応していないマイクでは、ふつうの方法で取り込みます。</value></data>
+  <data name="Devices_LowLatency" xml:space="preserve"><value>低遅延モード</value></data>
+  <data name="Devices_LowLatencyHelp" xml:space="preserve"><value>遅延は減りますが、CPU の負荷が増えます。ゲームの裏で使うときはオフのままにしてください。</value></data>
+  <data name="Devices_Diagnostics" xml:space="preserve"><value>診断</value></data>
+  <data name="Devices_DiagnosticsFormat" xml:space="preserve"><value>遅延 {0:0.0} ms、バッファーの目標 {4:0} ms、音切れ {1} 回、あふれ {2} 回、信号処理の負荷 {3:0.00} %(1 コアに対する割合)</value></data>
+  <data name="Settings_Keys" xml:space="preserve"><value>送信とキーの割り当て</value></data>
+  <data name="Settings_KeysHelp" xml:space="preserve"><value>ゲームの操作中もキーは効き、ゲームにも同じキーがそのまま届きます。管理者として実行しているアプリの操作中にキーが効かないときは、送信の切り替え方を VOX にしてください。</value></data>
+  <data name="Settings_App" xml:space="preserve"><value>アプリ</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>テーマ</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>言語</value></data>
+  <data name="Settings_LanguageHelp" xml:space="preserve"><value>言語の変更は、次にアプリを起動したときに反映されます。</value></data>
+  <data name="Settings_AutoStart" xml:space="preserve"><value>アプリの起動時に処理を開始する</value></data>
+  <data name="Settings_MinimizeToTray" xml:space="preserve"><value>最小化したら通知領域に格納する</value></data>
+  <data name="Settings_CloseToTray" xml:space="preserve"><value>閉じるボタンで通知領域に格納する</value></data>
+  <data name="Settings_About" xml:space="preserve"><value>このアプリについて</value></data>
+  <data name="Settings_Cable" xml:space="preserve"><value>仮想マイクには VB-Audio Software の VB-CABLE を使います。VB-CABLE はドネーションウェアで、このアプリには含まれていません。役に立ったら、公式サイトから寄付できます。</value></data>
+  <data name="Settings_Libraries" xml:space="preserve"><value>使用ライブラリー: .NET(MIT)、Windows App SDK(Microsoft ソフトウェア ライセンス条項)、CommunityToolkit.Mvvm(MIT)</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Windows の設定に合わせる</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>ライト</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>ダーク</value></data>
+  <data name="Language_System" xml:space="preserve"><value>Windows の言語に合わせる</value></data>
+  <data name="Key_Ptt" xml:space="preserve"><value>送信(PTT)</value></data>
+  <data name="Key_Scenario" xml:space="preserve"><value>状況の変化の開始と停止</value></data>
+  <data name="Key_Doubling" xml:space="preserve"><value>他局が割り込む(押している間)</value></data>
+  <data name="Key_Battery" xml:space="preserve"><value>電池切れの切り替え</value></data>
+  <data name="Key_Engine" xml:space="preserve"><value>処理の開始と停止</value></data>
+  <data name="Key_Clear" xml:space="preserve"><value>割り当てを消す</value></data>
+  <data name="Key_ClearFor" xml:space="preserve"><value>{0}の割り当てを消す</value></data>
+  <data name="Key_Press" xml:space="preserve"><value>キーを押してください</value></data>
+  <data name="Key_None" xml:space="preserve"><value>割り当てなし</value></data>
+  <data name="Key_Mouse1" xml:space="preserve"><value>マウスのサイドボタン 1</value></data>
+  <data name="Key_Mouse2" xml:space="preserve"><value>マウスのサイドボタン 2</value></data>
+  <data name="Key_Mouse3" xml:space="preserve"><value>マウスの中ボタン</value></data>
+  <data name="Tray_Open" xml:space="preserve"><value>開く</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>終了</value></data>
+  <data name="Guide_Title" xml:space="preserve"><value>使い始める前に</value></data>
+  <data name="Guide_Install" xml:space="preserve"><value>公式サイト(www.vb-cable.com)から VB-CABLE をダウンロードしてインストールし、Windows を再起動してください。VB-CABLE はドネーションウェアです。</value></data>
+  <data name="Guide_OpenSite" xml:space="preserve"><value>公式サイトを開く</value></data>
+  <data name="Guide_Chat" xml:space="preserve"><value>ボイスチャットアプリの設定</value></data>
+  <data name="Guide_SelectCable" xml:space="preserve"><value>入力デバイス(マイク)に「CABLE Output」を選びます。</value></data>
+  <data name="Guide_DisableSuppression" xml:space="preserve"><value>ノイズ抑制、エコー除去、自動音量調整、入力感度の自動調整を切ります。有効なままだと、加えたノイズや終了音が消されます。</value></data>
+  <data name="Guide_NotDefault" xml:space="preserve"><value>「CABLE Input」を Windows の既定の再生デバイスにしないでください。ゲームや音楽の音が相手に届いてしまいます。</value></data>
+  <data name="Guide_UseMonitor" xml:space="preserve"><value>自分の声がどう聞こえるかは、ホームの「モニター」で確かめられます。</value></data>
+  <data name="Guide_Valorant" xml:space="preserve"><value>VALORANT で使うとき</value></data>
+  <data name="Guide_ValorantCheck" xml:space="preserve"><value>VB-CABLE を入れたら、まず VALORANT を起動して警告が出ないことを確かめます。警告に VB-CABLE のファイルが表示されたら、VB-CABLE をアンインストールしてください。その場合、このアプリは VALORANT では使えません。</value></data>
+  <data name="Guide_ValorantDevice" xml:space="preserve"><value>「設定」→「オーディオ」→「ボイスチャット」で、入力デバイスを「CABLE Output」にします。出力デバイスはヘッドホンのままにします。</value></data>
+  <data name="Guide_ValorantPtt" xml:space="preserve"><value>ゲーム側がプッシュトゥトークの場合、ゲームのキーを離すとすぐに送信が止まり、終了音は相手に届きません。話し終えてから 1 秒ほどキーを押したままにし、このアプリの「送信の切り替え方」を VOX、「VOX の保持時間」を 300 ms にしてください。</value></data>
+  <data name="Guide_ValorantManners" xml:space="preserve"><value>ノイズや終了音が大きすぎると、ほかのプレイヤーの迷惑になり、通報されるおそれがあります。控えめな音量にしてください。</value></data>
+  <data name="Common_On" xml:space="preserve"><value>オン</value></data>
+  <data name="Common_Off" xml:space="preserve"><value>オフ</value></data>
+  <data name="Devices_Choose" xml:space="preserve"><value>選んでください</value></data>
+</root>

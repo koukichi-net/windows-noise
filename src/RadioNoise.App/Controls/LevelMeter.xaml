@@ -1,0 +1,22 @@
+<UserControl
+    x:Class="RadioNoise.App.Controls.LevelMeter"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    IsTabStop="False">
+    <Grid x:Name="Track" Height="12" CornerRadius="3" Background="{ThemeResource ControlAltFillColorTertiaryBrush}"
+          SizeChanged="OnSizeChanged">
+        <Rectangle x:Name="Fill" Fill="{ThemeResource AccentFillColorDefaultBrush}" HorizontalAlignment="Stretch">
+            <Rectangle.RenderTransform>
+                <ScaleTransform x:Name="FillScale" ScaleX="0" />
+            </Rectangle.RenderTransform>
+        </Rectangle>
+        <Rectangle x:Name="PeakMark" Width="2" HorizontalAlignment="Left" Visibility="Collapsed"
+                   Fill="{ThemeResource TextFillColorPrimaryBrush}">
+            <Rectangle.RenderTransform><TranslateTransform x:Name="PeakOffset" /></Rectangle.RenderTransform>
+        </Rectangle>
+        <Rectangle x:Name="ThresholdMark" Width="3" HorizontalAlignment="Left" Visibility="Collapsed"
+                   Fill="{ThemeResource SystemFillColorCautionBrush}">
+            <Rectangle.RenderTransform><TranslateTransform x:Name="ThresholdOffset" /></Rectangle.RenderTransform>
+        </Rectangle>
+    </Grid>
+</UserControl>

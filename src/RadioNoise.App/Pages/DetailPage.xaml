@@ -1,0 +1,196 @@
+<Page
+    x:Class="RadioNoise.App.Pages.DetailPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:RadioNoise.App.Controls"
+    xmlns:l="using:RadioNoise.App.Services">
+    <ScrollViewer HorizontalScrollMode="Disabled">
+        <StackPanel Style="{StaticResource PageContentStyle}">
+            <TextBlock Text="{l:Text Key=Nav_Detail}" Style="{StaticResource PageTitleStyle}" />
+            <TextBlock Text="{l:Text Key=Detail_Help}" Style="{StaticResource SecondaryTextStyle}" />
+
+            <Expander HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" IsExpanded="True"
+                      AutomationProperties.Name="{l:Text Key=Section_Radio}">
+                <Expander.Header>
+                    <StackPanel Padding="0,12" Spacing="2">
+                        <TextBlock Text="{l:Text Key=Section_Radio}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock Text="{l:Text Key=Section_Radio_Help}" Style="{StaticResource SecondaryTextStyle}" />
+                    </StackPanel>
+                </Expander.Header>
+                <StackPanel Spacing="4">
+                    <c:ParameterChoice Key="Mode" />
+                    <c:ParameterSlider Key="ModulationDepthDb" />
+                    <c:ParameterSlider Key="InputGainDb" />
+                    <c:ParameterToggle Key="MicAgc" />
+                    <c:ParameterToggle Key="MicTone" />
+                    <c:ParameterToggle Key="SpeakerTone" />
+                    <c:ParameterSlider Key="SpeakerDriveDb" />
+                    <c:ParameterToggle Key="Ctcss" />
+                    <c:ParameterSlider Key="CtcssHz" />
+                    <c:ParameterToggle Key="CtcssLeak" />
+                    <c:ParameterToggle Key="Alternator" />
+                    <c:ParameterSlider Key="AlternatorLevelDb" />
+                    <c:ParameterSlider Key="TuningOffsetHz" />
+                    <c:ParameterSlider Key="AgcReleaseMs" />
+                </StackPanel>
+            </Expander>
+
+            <Expander HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                      AutomationProperties.Name="{l:Text Key=Section_Receiver}">
+                <Expander.Header>
+                    <StackPanel Padding="0,12" Spacing="2">
+                        <TextBlock Text="{l:Text Key=Section_Receiver}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock Text="{l:Text Key=Section_Receiver_Help}" Style="{StaticResource SecondaryTextStyle}" />
+                    </StackPanel>
+                </Expander.Header>
+                <StackPanel Spacing="4">
+                    <c:ParameterSlider Key="Signal" />
+                    <c:ParameterSlider Key="SquelchDepth" />
+                    <c:ParameterToggle Key="SquelchOpen" />
+                    <c:ParameterToggle Key="ToneSquelch" />
+                </StackPanel>
+            </Expander>
+
+            <Expander HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                      AutomationProperties.Name="{l:Text Key=Section_Propagation}">
+                <Expander.Header>
+                    <StackPanel Padding="0,12" Spacing="2">
+                        <TextBlock Text="{l:Text Key=Section_Propagation}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock Text="{l:Text Key=Section_Propagation_Help}" Style="{StaticResource SecondaryTextStyle}" />
+                    </StackPanel>
+                </Expander.Header>
+                <StackPanel Spacing="4">
+                    <c:ParameterSlider Key="DopplerHz" />
+                    <c:ParameterSlider Key="LineOfSight" />
+                    <c:ParameterSlider Key="ShadowSigmaDb" />
+                    <c:ParameterSlider Key="ShadowSeconds" />
+                    <c:ParameterSlider Key="QsbDepthDb" />
+                    <c:ParameterSlider Key="QsbPeriodSeconds" />
+                    <c:ParameterSlider Key="MultipathLevel" />
+                    <c:ParameterSlider Key="MultipathDelayMs" />
+                    <c:ParameterSlider Key="MultipathDopplerHz" />
+                </StackPanel>
+            </Expander>
+
+            <Expander HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                      AutomationProperties.Name="{l:Text Key=Section_Noise}">
+                <Expander.Header>
+                    <StackPanel Padding="0,12" Spacing="2">
+                        <TextBlock Text="{l:Text Key=Section_Noise}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock Text="{l:Text Key=Section_Noise_Help}" Style="{StaticResource SecondaryTextStyle}" />
+                    </StackPanel>
+                </Expander.Header>
+                <StackPanel Spacing="4">
+                    <c:ParameterSlider Key="NoiseAmount" />
+                    <c:ParameterSlider Key="IgnitionDb" />
+                    <c:ParameterSlider Key="IgnitionRpm" />
+                    <c:ParameterSlider Key="IgnitionCylinders" />
+                    <c:ParameterSlider Key="PowerLineDb" />
+                    <c:ParameterSlider Key="StaticRate" />
+                    <c:ParameterSlider Key="StaticDb" />
+                    <c:ParameterSlider Key="ContactRate" />
+                    <c:ParameterSlider Key="ContactDb" />
+                </StackPanel>
+            </Expander>
+
+            <Expander HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                      AutomationProperties.Name="{l:Text Key=Section_Interference}">
+                <Expander.Header>
+                    <StackPanel Padding="0,12" Spacing="2">
+                        <TextBlock Text="{l:Text Key=Section_Interference}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock Text="{l:Text Key=Section_Interference_Help}" Style="{StaticResource SecondaryTextStyle}" />
+                    </StackPanel>
+                </Expander.Header>
+                <StackPanel Spacing="4">
+                    <c:ParameterToggle Key="InterferenceEnabled" />
+                    <TextBlock Text="{l:Text Key=Detail_Interferer1}" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,12,0,4" />
+                    <c:ParameterChoice Key="Interferer1.Kind" />
+                    <c:ParameterSlider Key="Interferer1.DesiredToUndesiredDb" />
+                    <c:ParameterSlider Key="Interferer1.OffsetHz" />
+                    <c:ParameterToggle Key="Interferer1.Intermittent" />
+                    <c:ParameterSlider Key="Interferer1.MeanOnSeconds" />
+                    <c:ParameterSlider Key="Interferer1.MeanOffSeconds" />
+                    <c:ParameterToggle Key="Interferer1.IndependentFading" />
+                    <c:ParameterSlider Key="Interferer1.SweepRangeHz" />
+                    <c:ParameterSlider Key="Interferer1.SweepRateHz" />
+                    <TextBlock Text="{l:Text Key=Detail_Interferer2}" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,12,0,4" />
+                    <c:ParameterChoice Key="Interferer2.Kind" />
+                    <c:ParameterSlider Key="Interferer2.DesiredToUndesiredDb" />
+                    <c:ParameterSlider Key="Interferer2.OffsetHz" />
+                    <c:ParameterToggle Key="Interferer2.Intermittent" />
+                    <c:ParameterSlider Key="Interferer2.MeanOnSeconds" />
+                    <c:ParameterSlider Key="Interferer2.MeanOffSeconds" />
+                    <c:ParameterToggle Key="Interferer2.IndependentFading" />
+                    <c:ParameterSlider Key="Interferer2.SweepRangeHz" />
+                    <c:ParameterSlider Key="Interferer2.SweepRateHz" />
+                </StackPanel>
+            </Expander>
+
+            <Expander HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                      AutomationProperties.Name="{l:Text Key=Section_Keying}">
+                <Expander.Header>
+                    <StackPanel Padding="0,12" Spacing="2">
+                        <TextBlock Text="{l:Text Key=Section_Keying}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock Text="{l:Text Key=Section_Keying_Help}" Style="{StaticResource SecondaryTextStyle}" />
+                    </StackPanel>
+                </Expander.Header>
+                <StackPanel Spacing="4">
+                    <c:ParameterChoice Key="Keying" />
+                    <c:ParameterSlider Key="VoxThresholdDb" />
+                    <c:ParameterSlider Key="VoxHoldMs" />
+                    <c:ParameterSlider Key="VoxLookaheadMs" />
+                    <c:ParameterToggle Key="KeyClick" />
+                    <c:ParameterSlider Key="KeyClickOffsetHz" />
+                    <c:ParameterChoice Key="StartTone" />
+                    <c:ParameterChoice Key="EndTone" />
+                    <c:ParameterSlider Key="CustomEndToneHz" />
+                    <c:ParameterSlider Key="CustomEndToneMs" />
+                    <c:ParameterSlider Key="ToneLevelPercent" />
+                    <c:ParameterSlider Key="CarrierHoldMs" />
+                    <c:ParameterChoice Key="SquelchTail" />
+                    <c:ParameterSlider Key="CustomTailMs" />
+                    <c:ParameterSlider Key="TailLevelDb" />
+                </StackPanel>
+            </Expander>
+
+            <Expander HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                      AutomationProperties.Name="{l:Text Key=Section_Effects}">
+                <Expander.Header>
+                    <StackPanel Padding="0,12" Spacing="2">
+                        <TextBlock Text="{l:Text Key=Section_Effects}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock Text="{l:Text Key=Section_Effects_Help}" Style="{StaticResource SecondaryTextStyle}" />
+                    </StackPanel>
+                </Expander.Header>
+                <StackPanel Spacing="4">
+                    <c:ParameterToggle Key="ScenarioRepeat" />
+                    <c:ParameterToggle Key="ScenarioClockAlways" />
+                    <c:ParameterChoice Key="EventFrequency" />
+                    <c:ParameterToggle Key="EventDropout" />
+                    <c:ParameterToggle Key="EventLightning" />
+                    <c:ParameterToggle Key="EventBreakIn" />
+                    <c:ParameterToggle Key="EventBeat" />
+                    <c:ParameterToggle Key="EventContact" />
+                    <c:ParameterToggle Key="TimeoutEnabled" />
+                    <c:ParameterSlider Key="TimeoutSeconds" />
+                    <c:ParameterToggle Key="TimeoutWarning" />
+                    <c:ParameterSlider Key="TimeoutPenaltySeconds" />
+                    <c:ParameterSlider Key="DoublingDuDb" />
+                </StackPanel>
+            </Expander>
+
+            <Expander HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                      AutomationProperties.Name="{l:Text Key=Section_Output}">
+                <Expander.Header>
+                    <StackPanel Padding="0,12" Spacing="2">
+                        <TextBlock Text="{l:Text Key=Section_Output}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock Text="{l:Text Key=Section_Output_Help}" Style="{StaticResource SecondaryTextStyle}" />
+                    </StackPanel>
+                </Expander.Header>
+                <StackPanel Spacing="4">
+                    <c:ParameterSlider Key="DryMixPercent" />
+                    <c:ParameterSlider Key="OutputGainDb" />
+                </StackPanel>
+            </Expander>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
