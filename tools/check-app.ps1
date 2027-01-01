@@ -91,6 +91,7 @@ function Measure-Cpu($process, [string] $label, [double] $limit) {
         $label, $percent, $limit, ($process.PrivateMemorySize64 / 1MB), ($process.WorkingSet64 / 1MB)
     Write-Host $line
     Add-Content (Join-Path $OutDir 'load.txt') $line
+    if ($percent -gt $limit) { throw "$label uses too much CPU" }
 }
 
 function Show-Log { Get-ChildItem (Join-Path $data 'logs') -ErrorAction SilentlyContinue | Get-Content | Write-Host }

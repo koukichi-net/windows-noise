@@ -61,12 +61,3 @@ jobs:
         with:
           name: app-check
           path: check/
-      - name: TEMP print images
-        if: always()
-        run: |
-          Add-Type -AssemblyName System.Drawing
-          Get-ChildItem check/*.png | ForEach-Object {
-            $b = [System.Drawing.Image]::FromFile($_.FullName); $m = New-Object IO.MemoryStream
-            $b.Save($m, [System.Drawing.Imaging.ImageFormat]::Png)
-            "IMG $($_.BaseName) " + [Convert]::ToBase64String($m.ToArray())
-          }
