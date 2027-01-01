@@ -42,6 +42,7 @@ public sealed class RadioProcessor
     private volatile bool _metersEnabled = true;
 
     // ほかのスレッドからの要求。0 は要求なし。
+    private int _scenarioNow = -1;
     private int _scenarioRequest, _doublingRequest;
     private bool _doublingDown, _doublingWasDown, _batteryRequested;
 
@@ -98,6 +99,9 @@ public sealed class RadioProcessor
 
     public void StartScenario(ScenarioId id) => Volatile.Write(ref _scenarioRequest, (int)id + 1);
 
+    /// <summary>実行中のシナリオ。なければ null。</summary>
+    public ScenarioId? CurrentScenario => Volatile.Read(ref _scenarioNow) is >= 0 and var id ? (ScenarioId)id : null;
+
     public void StopScenario() => Volatile.Write(ref _scenarioRequest, -1);
 
     /// <summary>押している間、別の局との同時送信を発生させる。</summary>
@@ -148,6 +152,8 @@ public sealed class RadioProcessor
 
         if (stopping)
             _finished = _keying.IsOff && (_receiver.IsClosed || (_receiver.SquelchOpen && !_receiver.InTail));
+
+        Volatile.Write(ref _scenarioNow, _situation.ActiveScenario is { } scenario ? (int)scenario.Id : -1);
 
         double seconds = input.Length / _fs;
         double load = Stopwatch.GetElapsedTime(started).TotalSeconds / seconds * 100;
@@ -387,7 +393,6 @@ public sealed class RadioProcessor
         Meters.TimeoutRemainingSeconds = (float)_keying.TimeoutRemainingSeconds;
         Meters.TimedOut = _keying.TimedOut;
         Meters.Battery = _situation.BatteryActive ? (float)_situation.Battery : -1;
-        Meters.Scenario = _situation.ActiveScenario is { } s ? (int)s.Id : -1;
         Meters.ScenarioProgress = (float)_situation.ScenarioProgress;
     }
 }

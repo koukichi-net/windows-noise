@@ -10,6 +10,15 @@ public sealed record NumericParameter(
     public double Default => Get(RadioParameters.Default);
 }
 
+/// <summary>オンとオフのパラメーター。</summary>
+public sealed record ToggleParameter(
+    string Key, Func<RadioParameters, bool> Get, Func<RadioParameters, bool, RadioParameters> Set);
+
+/// <summary>選択肢のパラメーター。値は <see cref="Options"/> の番号で扱う。</summary>
+public sealed record ChoiceParameter(
+    string Key, IReadOnlyList<string> Options,
+    Func<RadioParameters, int> Get, Func<RadioParameters, int, RadioParameters> Set);
+
 /// <summary>パラメーターの一覧。範囲の検査、CLI の --set、詳細調整の画面で共用する。</summary>
 public static class ParameterCatalog
 {
@@ -62,6 +71,47 @@ public static class ParameterCatalog
         .. Interferer("Interferer2", p => p.Interferer2, (p, i) => p with { Interferer2 = i }),
     ];
 
+    public static IReadOnlyList<ToggleParameter> Toggles { get; } =
+    [
+        new("MicAgc", p => p.MicAgc, (p, v) => p with { MicAgc = v }),
+        new("MicTone", p => p.MicTone, (p, v) => p with { MicTone = v }),
+        new("Ctcss", p => p.Ctcss, (p, v) => p with { Ctcss = v }),
+        new("Alternator", p => p.Alternator, (p, v) => p with { Alternator = v }),
+        new("KeyClick", p => p.KeyClick, (p, v) => p with { KeyClick = v }),
+        new("InterferenceEnabled", p => p.InterferenceEnabled, (p, v) => p with { InterferenceEnabled = v }),
+        new("ScenarioRepeat", p => p.ScenarioRepeat, (p, v) => p with { ScenarioRepeat = v }),
+        new("ScenarioClockAlways", p => p.ScenarioClockAlways, (p, v) => p with { ScenarioClockAlways = v }),
+        new("EventDropout", p => p.EventDropout, (p, v) => p with { EventDropout = v }),
+        new("EventLightning", p => p.EventLightning, (p, v) => p with { EventLightning = v }),
+        new("EventBreakIn", p => p.EventBreakIn, (p, v) => p with { EventBreakIn = v }),
+        new("EventBeat", p => p.EventBeat, (p, v) => p with { EventBeat = v }),
+        new("EventContact", p => p.EventContact, (p, v) => p with { EventContact = v }),
+        new("TimeoutEnabled", p => p.TimeoutEnabled, (p, v) => p with { TimeoutEnabled = v }),
+        new("TimeoutWarning", p => p.TimeoutWarning, (p, v) => p with { TimeoutWarning = v }),
+        new("SquelchOpen", p => p.SquelchOpen, (p, v) => p with { SquelchOpen = v }),
+        new("ToneSquelch", p => p.ToneSquelch, (p, v) => p with { ToneSquelch = v }),
+        new("CtcssLeak", p => p.CtcssLeak, (p, v) => p with { CtcssLeak = v }),
+        new("SpeakerTone", p => p.SpeakerTone, (p, v) => p with { SpeakerTone = v }),
+        new("Interferer1.Intermittent", p => p.Interferer1.Intermittent, (p, v) => p with { Interferer1 = p.Interferer1 with { Intermittent = v } }),
+        new("Interferer1.IndependentFading", p => p.Interferer1.IndependentFading, (p, v) => p with { Interferer1 = p.Interferer1 with { IndependentFading = v } }),
+        new("Interferer2.Intermittent", p => p.Interferer2.Intermittent, (p, v) => p with { Interferer2 = p.Interferer2 with { Intermittent = v } }),
+        new("Interferer2.IndependentFading", p => p.Interferer2.IndependentFading, (p, v) => p with { Interferer2 = p.Interferer2 with { IndependentFading = v } }),
+    ];
+
+    public static IReadOnlyList<ChoiceParameter> Choices { get; } =
+    [
+        new("Mode", Enum.GetNames<RadioMode>(), p => (int)p.Mode, (p, v) => p with { Mode = (RadioMode)v }),
+        new("Keying", Enum.GetNames<KeyingMode>(), p => (int)p.Keying, (p, v) => p with { Keying = (KeyingMode)v }),
+        new("StartTone", Enum.GetNames<StartTone>(), p => (int)p.StartTone, (p, v) => p with { StartTone = (StartTone)v }),
+        new("EndTone", Enum.GetNames<EndTone>(), p => (int)p.EndTone, (p, v) => p with { EndTone = (EndTone)v }),
+        new("SquelchTail", Enum.GetNames<SquelchTail>(), p => (int)p.SquelchTail, (p, v) => p with { SquelchTail = (SquelchTail)v }),
+        new("EventFrequency", Enum.GetNames<EventFrequency>(), p => (int)p.EventFrequency, (p, v) => p with { EventFrequency = (EventFrequency)v }),
+        new("Interferer1.Kind", Enum.GetNames<InterfererKind>(), p => (int)p.Interferer1.Kind,
+            (p, v) => p with { Interferer1 = p.Interferer1 with { Kind = (InterfererKind)v } }),
+        new("Interferer2.Kind", Enum.GetNames<InterfererKind>(), p => (int)p.Interferer2.Kind,
+            (p, v) => p with { Interferer2 = p.Interferer2 with { Kind = (InterfererKind)v } }),
+    ];
+
     private static NumericParameter[] Interferer(
         string prefix, Func<RadioParameters, InterfererParameters> get,
         Func<RadioParameters, InterfererParameters, RadioParameters> set)
@@ -96,56 +146,35 @@ public static class ParameterCatalog
             if (fixedValue != v)
                 p = n.Set(p, fixedValue);
         }
-        var d = RadioParameters.Default;
-        if (!Enum.IsDefined(p.Mode)) p = p with { Mode = d.Mode };
-        if (!Enum.IsDefined(p.Keying)) p = p with { Keying = d.Keying };
-        if (!Enum.IsDefined(p.StartTone)) p = p with { StartTone = d.StartTone };
-        if (!Enum.IsDefined(p.EndTone)) p = p with { EndTone = d.EndTone };
-        if (!Enum.IsDefined(p.EventFrequency)) p = p with { EventFrequency = d.EventFrequency };
-        if (!Enum.IsDefined(p.SquelchTail)) p = p with { SquelchTail = d.SquelchTail };
-        if (!Enum.IsDefined(p.Interferer1.Kind)) p = p with { Interferer1 = p.Interferer1 with { Kind = InterfererKind.None } };
-        if (!Enum.IsDefined(p.Interferer2.Kind)) p = p with { Interferer2 = p.Interferer2 with { Kind = InterfererKind.None } };
+        foreach (var c in Choices)
+        {
+            int v = c.Get(p);
+            if (v < 0 || v >= c.Options.Count)
+                p = c.Set(p, c.Get(RadioParameters.Default));
+        }
         return p;
     }
 
     /// <summary>「名前=値」の形の指定を反映する(CLI 用)。大文字と小文字は区別しない。</summary>
     public static RadioParameters Apply(RadioParameters p, string key, string value)
     {
-        T ParseEnum<T>() where T : struct, Enum =>
-            Enum.TryParse<T>(value, true, out var e) && Enum.IsDefined(e)
-                ? e
-                : throw new ArgumentException($"{key}: {string.Join(", ", Enum.GetNames<T>())}");
-        bool Bool() => value.ToLowerInvariant() switch
-        {
-            "1" or "true" or "on" => true,
-            "0" or "false" or "off" => false,
-            _ => throw new ArgumentException($"{key}: on / off"),
-        };
+        bool Matches(string name, string text) => name.Equals(text, StringComparison.OrdinalIgnoreCase);
 
-        switch (key.ToLowerInvariant())
+        if (Choices.FirstOrDefault(c => Matches(c.Key, key)) is { } choice)
         {
-            case "mode": return p with { Mode = ParseEnum<RadioMode>() };
-            case "keying": return p with { Keying = ParseEnum<KeyingMode>() };
-            case "starttone": return p with { StartTone = ParseEnum<StartTone>() };
-            case "endtone": return p with { EndTone = ParseEnum<EndTone>() };
-            case "squelchtail": return p with { SquelchTail = ParseEnum<SquelchTail>() };
-            case "eventfrequency": return p with { EventFrequency = ParseEnum<EventFrequency>() };
-            case "interferer1.kind": return p with { Interferer1 = p.Interferer1 with { Kind = ParseEnum<InterfererKind>() } };
-            case "interferer2.kind": return p with { Interferer2 = p.Interferer2 with { Kind = ParseEnum<InterfererKind>() } };
-            case "micagc": return p with { MicAgc = Bool() };
-            case "mictone": return p with { MicTone = Bool() };
-            case "ctcss": return p with { Ctcss = Bool() };
-            case "alternator": return p with { Alternator = Bool() };
-            case "keyclick": return p with { KeyClick = Bool() };
-            case "interferenceenabled": return p with { InterferenceEnabled = Bool() };
-            case "timeoutenabled": return p with { TimeoutEnabled = Bool() };
-            case "timeoutwarning": return p with { TimeoutWarning = Bool() };
-            case "scenariorepeat": return p with { ScenarioRepeat = Bool() };
-            case "scenarioclockalways": return p with { ScenarioClockAlways = Bool() };
-            case "squelchopen": return p with { SquelchOpen = Bool() };
-            case "tonesquelch": return p with { ToneSquelch = Bool() };
-            case "ctcssleak": return p with { CtcssLeak = Bool() };
-            case "speakertone": return p with { SpeakerTone = Bool() };
+            int index = choice.Options.ToList().FindIndex(o => Matches(o, value));
+            return index >= 0
+                ? choice.Set(p, index)
+                : throw new ArgumentException($"{key}: {string.Join(", ", choice.Options)}");
+        }
+        if (Toggles.FirstOrDefault(t => Matches(t.Key, key)) is { } toggle)
+        {
+            return value.ToLowerInvariant() switch
+            {
+                "1" or "true" or "on" => toggle.Set(p, true),
+                "0" or "false" or "off" => toggle.Set(p, false),
+                _ => throw new ArgumentException($"{key}: on / off"),
+            };
         }
 
         var n = Get(key);
@@ -159,6 +188,10 @@ public static class ParameterCatalog
 public static class SimpleControls
 {
     private const double MaxSpeedDopplerHz = 50;
+
+    public static NumericParameter Speed { get; } = new("Speed", 0, 100, 1, "", GetSpeed, SetSpeed);
+
+    public static NumericParameter Interference { get; } = new("Interference", 0, 100, 1, "", GetInterference, SetInterference);
 
     public static double GetSpeed(RadioParameters p) => Math.Min(100, p.DopplerHz / MaxSpeedDopplerHz * 100);
 

@@ -10,16 +10,11 @@ public class SettingsTests
         var p = RadioParameters.Default;
         foreach (var n in ParameterCatalog.Numeric)
             p = n.Set(p, n.Min + (n.Max - n.Min) * 0.37);
-        return p with
-        {
-            Mode = RadioMode.Ssb, Keying = KeyingMode.PttToggle, StartTone = StartTone.DataBurst, EndTone = EndTone.Custom,
-            SquelchTail = SquelchTail.Custom, EventFrequency = EventFrequency.Rare,
-            MicAgc = false, MicTone = false, Ctcss = true, Alternator = true, KeyClick = false, ScenarioRepeat = true,
-            ScenarioClockAlways = true, EventDropout = false, EventLightning = false, EventBreakIn = false, EventBeat = false,
-            EventContact = false, TimeoutEnabled = true, TimeoutWarning = false, InterferenceEnabled = false,
-            SquelchOpen = true, ToneSquelch = true, CtcssLeak = true, SpeakerTone = false,
-            Interferer1 = p.Interferer1 with { Kind = InterfererKind.SweepingCarrier, Intermittent = true, IndependentFading = true },
-        };
+        foreach (var t in ParameterCatalog.Toggles)
+            p = t.Set(p, !t.Get(p));
+        foreach (var c in ParameterCatalog.Choices)
+            p = c.Set(p, c.Options.Count - 1 - (c.Get(p) == c.Options.Count - 1 ? 1 : 0));
+        return p;
     }
 
     [Fact]
@@ -40,7 +35,7 @@ public class SettingsTests
         var changed = (JsonObject)json["parameters"]!;
         var defaults = (JsonObject)JsonNode.Parse(SettingsSerializer.Serialize(new AppSettings()))!["parameters"]!;
         foreach (var (key, value) in changed)
-            Assert.False(JsonNode.DeepEquals(value, defaults[key]) && key is not ("cnrDb" or "tailMs"), key);
+            Assert.False(JsonNode.DeepEquals(value, defaults[key]), key);
     }
 
     [Theory]

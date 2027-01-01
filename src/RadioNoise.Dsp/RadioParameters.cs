@@ -125,6 +125,7 @@ public sealed record RadioParameters
     public double OutputGainDb { get; init; }
 
     /// <summary>信号の強さに対応する CNR(dB)。</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
     public double CnrDb => CnrFromSignal(Signal);
 
     public static double CnrFromSignal(double signal) => -5 + 0.45 * signal;
@@ -132,6 +133,7 @@ public sealed record RadioParameters
     public static double SignalFromCnr(double cnrDb) => (cnrDb + 5) / 0.45;
 
     /// <summary>スケルチテールの長さ(ミリ秒)。0 はテールなし。</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
     public double TailMs => SquelchTail switch
     {
         SquelchTail.None => 0,

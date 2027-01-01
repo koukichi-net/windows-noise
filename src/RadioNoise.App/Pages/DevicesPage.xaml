@@ -1,0 +1,57 @@
+<Page
+    x:Class="RadioNoise.App.Pages.DevicesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:RadioNoise.App.Services">
+    <ScrollViewer HorizontalScrollMode="Disabled">
+        <StackPanel Style="{StaticResource PageContentStyle}">
+            <TextBlock Text="{l:Text Key=Nav_Devices}" Style="{StaticResource PageTitleStyle}" />
+
+            <InfoBar x:Name="CableBar" Severity="Warning" IsClosable="False"
+                     Title="{l:Text Key=Devices_NoCable}" Message="{l:Text Key=Devices_NoCableHelp}" />
+
+            <Grid Style="{StaticResource CardStyle}">
+                <StackPanel Spacing="16">
+                    <ComboBox x:Name="InputBox" Header="{l:Text Key=Devices_Input}" HorizontalAlignment="Stretch"
+                              DisplayMemberPath="Name" SelectionChanged="OnInputChanged" />
+                    <StackPanel Spacing="4">
+                        <ComboBox x:Name="OutputBox" Header="{l:Text Key=Devices_Output}" HorizontalAlignment="Stretch"
+                                  DisplayMemberPath="Name" SelectionChanged="OnOutputChanged" />
+                        <TextBlock Text="{l:Text Key=Devices_OutputHelp}" Style="{StaticResource SecondaryTextStyle}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Content="{l:Text Key=Devices_Refresh}" Click="OnRefresh" />
+                        <Button Content="{l:Text Key=Devices_Guide}" Click="OnGuide" />
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+
+            <Grid Style="{StaticResource CardStyle}">
+                <StackPanel Spacing="12">
+                    <ToggleSwitch x:Name="MonitorSwitch" Header="{l:Text Key=Home_Monitor}" Toggled="OnMonitorToggled" />
+                    <TextBlock Text="{l:Text Key=Devices_MonitorHelp}" Style="{StaticResource SecondaryTextStyle}" />
+                    <ComboBox x:Name="MonitorBox" Header="{l:Text Key=Devices_Monitor}" HorizontalAlignment="Stretch"
+                              DisplayMemberPath="Name" SelectionChanged="OnMonitorChanged" />
+                    <Slider x:Name="MonitorGain" Header="{l:Text Key=Devices_MonitorGain}" Minimum="-40" Maximum="0"
+                            StepFrequency="1" ValueChanged="OnMonitorGainChanged" />
+                </StackPanel>
+            </Grid>
+
+            <Grid Style="{StaticResource CardStyle}">
+                <StackPanel Spacing="12">
+                    <ToggleSwitch x:Name="RawSwitch" Header="{l:Text Key=Devices_Raw}" Toggled="OnRawToggled" />
+                    <TextBlock Text="{l:Text Key=Devices_RawHelp}" Style="{StaticResource SecondaryTextStyle}" />
+                    <ToggleSwitch x:Name="LowLatencySwitch" Header="{l:Text Key=Devices_LowLatency}" Toggled="OnLowLatencyToggled" />
+                    <TextBlock Text="{l:Text Key=Devices_LowLatencyHelp}" Style="{StaticResource SecondaryTextStyle}" />
+                </StackPanel>
+            </Grid>
+
+            <Grid Style="{StaticResource CardStyle}">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="{l:Text Key=Devices_Diagnostics}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <TextBlock x:Name="DiagnosticsText" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

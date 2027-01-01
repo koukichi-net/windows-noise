@@ -1,0 +1,228 @@
+<Page
+    x:Class="RadioNoise.App.Pages.HomePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:RadioNoise.App.Controls"
+    xmlns:l="using:RadioNoise.App.Services">
+    <ScrollViewer HorizontalScrollMode="Disabled">
+        <StackPanel Style="{StaticResource PageContentStyle}">
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroup>
+                    <VisualState x:Name="Narrow" />
+                    <VisualState x:Name="Wide">
+                        <VisualState.StateTriggers>
+                            <AdaptiveTrigger MinWindowWidth="860" />
+                        </VisualState.StateTriggers>
+                        <VisualState.Setters>
+                            <Setter Target="RightColumn.Width" Value="*" />
+                            <Setter Target="Columns.ColumnSpacing" Value="12" />
+                            <Setter Target="RightCards.(Grid.Row)" Value="0" />
+                            <Setter Target="RightCards.(Grid.Column)" Value="1" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+
+            <!-- 状態の帯 -->
+            <Grid Style="{StaticResource CardStyle}" ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Button x:Name="EngineButton" MinWidth="120" MinHeight="56" Click="OnEngineClick"
+                        Style="{StaticResource AccentButtonStyle}"
+                        IsEnabled="{x:Bind Not(Model.IsBusy), Mode=OneWay}">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <FontIcon Glyph="&#xE7E8;" FontSize="18" />
+                        <TextBlock x:Name="EngineButtonText" Text="{x:Bind EngineButtonLabel(Model.IsStarted), Mode=OneWay}" />
+                    </StackPanel>
+                </Button>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                    <TextBlock Text="{x:Bind Model.StatusText, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <TextBlock Style="{StaticResource SecondaryTextStyle}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis">
+                        <Run Text="{l:Text Key=Home_Input}" /><Run Text=": " /><Run Text="{x:Bind Model.InputName, Mode=OneWay}" />
+                    </TextBlock>
+                    <TextBlock Style="{StaticResource SecondaryTextStyle}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis">
+                        <Run Text="{l:Text Key=Home_Output}" /><Run Text=": " /><Run Text="{x:Bind Model.OutputName, Mode=OneWay}" />
+                    </TextBlock>
+                </StackPanel>
+            </Grid>
+
+            <InfoBar x:Name="ErrorBar" IsClosable="False" Severity="Error"
+                     IsOpen="{x:Bind HasText(Model.ErrorText), Mode=OneWay}" Message="{x:Bind Model.ErrorText, Mode=OneWay}">
+                <InfoBar.ActionButton>
+                    <Button x:Name="ErrorAction" Content="{x:Bind ErrorActionLabel(Model.Error), Mode=OneWay}"
+                            Visibility="{x:Bind ErrorActionVisibility(Model.Error), Mode=OneWay}" Click="OnErrorAction" />
+                </InfoBar.ActionButton>
+            </InfoBar>
+
+            <Grid x:Name="Columns" RowSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition x:Name="RightColumn" Width="0" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <StackPanel Spacing="12">
+                    <!-- 無線機パネル -->
+                    <Grid Style="{StaticResource CardStyle}" RowSpacing="8" ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="72" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.ColumnSpan="3" ColumnSpacing="24">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <Grid Width="16" Height="16" VerticalAlignment="Center">
+                                    <Ellipse Fill="{ThemeResource SystemFillColorNeutralBrush}" />
+                                    <Ellipse x:Name="TxLamp" Fill="{ThemeResource SystemFillColorCriticalBrush}" Visibility="Collapsed" />
+                                    <Ellipse x:Name="TailLamp" Fill="{ThemeResource SystemFillColorCautionBrush}" Visibility="Collapsed" />
+                                </Grid>
+                                <TextBlock x:Name="TxText" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10">
+                                <Grid Width="16" Height="16" VerticalAlignment="Center">
+                                    <Ellipse Fill="{ThemeResource SystemFillColorNeutralBrush}" />
+                                    <Ellipse x:Name="SquelchLamp" Fill="{ThemeResource SystemFillColorSuccessBrush}" Visibility="Collapsed" />
+                                </Grid>
+                                <TextBlock x:Name="SquelchText" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock Grid.Row="1" Text="{l:Text Key=Home_SMeter}" VerticalAlignment="Center" />
+                        <c:LevelMeter x:Name="SMeter" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" />
+                        <TextBlock x:Name="SMeterText" Grid.Row="1" Grid.Column="2" VerticalAlignment="Center" />
+
+                        <TextBlock Grid.Row="2" Text="{l:Text Key=Home_Input}" VerticalAlignment="Center" />
+                        <c:LevelMeter x:Name="InputMeter" Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" />
+                        <TextBlock x:Name="InputText" Grid.Row="2" Grid.Column="2" VerticalAlignment="Center" />
+
+                        <TextBlock Grid.Row="3" Text="{l:Text Key=Home_Output}" VerticalAlignment="Center" />
+                        <c:LevelMeter x:Name="OutputMeter" Grid.Row="3" Grid.Column="1" VerticalAlignment="Center" />
+                        <TextBlock x:Name="OutputText" Grid.Row="3" Grid.Column="2" VerticalAlignment="Center" />
+
+                        <TextBlock x:Name="NoticeText" Grid.Row="4" Grid.ColumnSpan="3" Visibility="Collapsed"
+                                   Foreground="{ThemeResource SystemFillColorCriticalBrush}" TextWrapping="Wrap" />
+                    </Grid>
+
+                    <!-- プリセット -->
+                    <Grid Style="{StaticResource CardStyle}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Text="{l:Text Key=Home_Preset}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <TextBlock x:Name="ModifiedText" Text="{l:Text Key=Home_Modified}"
+                                       Style="{StaticResource SecondaryTextStyle}" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <Grid Grid.Row="1" ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <ComboBox x:Name="PresetBox" HorizontalAlignment="Stretch" DisplayMemberPath="Name"
+                                      AutomationProperties.Name="{l:Text Key=Home_Preset}"
+                                      SelectionChanged="OnPresetChanged" />
+                            <Button Grid.Column="1" AutomationProperties.Name="{l:Text Key=Home_PresetMenu}"
+                                    ToolTipService.ToolTip="{l:Text Key=Home_PresetMenu}">
+                                <FontIcon Glyph="&#xE712;" FontSize="16" />
+                                <Button.Flyout>
+                                    <MenuFlyout>
+                                        <MenuFlyoutItem x:Name="RevertPreset" Text="{l:Text Key=Home_Revert}" Click="OnRevertPreset" />
+                                        <MenuFlyoutItem Text="{l:Text Key=Home_SavePreset}" Click="OnSavePreset" />
+                                        <MenuFlyoutItem x:Name="DeletePreset" Text="{l:Text Key=Home_DeletePreset}" Click="OnDeletePreset" />
+                                        <MenuFlyoutSeparator />
+                                        <MenuFlyoutItem Text="{l:Text Key=Home_Import}" Click="OnImport" />
+                                        <MenuFlyoutItem Text="{l:Text Key=Home_Export}" Click="OnExport" />
+                                    </MenuFlyout>
+                                </Button.Flyout>
+                            </Button>
+                        </Grid>
+                    </Grid>
+
+                    <!-- テスト -->
+                    <Grid Style="{StaticResource CardStyle}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="{l:Text Key=Home_Test}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <Grid Grid.Row="1" ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Button Content="{l:Text Key=Home_TestTransmit}" Click="OnTestTransmit"
+                                    IsEnabled="{x:Bind Model.IsRunning, Mode=OneWay}" />
+                            <ToggleSwitch x:Name="MonitorSwitch" Grid.Column="1" Toggled="OnMonitorToggled"
+                                          OnContent="{l:Text Key=Home_Monitor}" OffContent="{l:Text Key=Home_Monitor}"
+                                          AutomationProperties.Name="{l:Text Key=Home_Monitor}" />
+                        </Grid>
+                        <TextBlock Grid.Row="2" Text="{l:Text Key=Home_TestHelp}" Style="{StaticResource SecondaryTextStyle}" />
+                    </Grid>
+                </StackPanel>
+
+                <StackPanel x:Name="RightCards" Grid.Row="1" Spacing="12">
+                    <!-- 簡易調整 -->
+                    <Grid Style="{StaticResource CardStyle}">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="{l:Text Key=Home_Simple}" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,0,0,8" />
+                            <c:ParameterSlider Key="Signal" />
+                            <c:ParameterSlider Key="Speed" />
+                            <c:ParameterSlider Key="NoiseAmount" />
+                            <c:ParameterSlider Key="Interference" />
+                            <c:ParameterChoice Key="SquelchTail" />
+                            <c:ParameterChoice Key="EndTone" />
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- 演出 -->
+                    <Grid Style="{StaticResource CardStyle}">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="{l:Text Key=Home_Effects}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <Grid ColumnSpacing="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <ComboBox x:Name="ScenarioBox" HorizontalAlignment="Stretch"
+                                          AutomationProperties.Name="{l:Text Key=Home_Scenario}"
+                                          SelectionChanged="OnScenarioChanged" />
+                                <Button x:Name="ScenarioButton" Grid.Column="1" MinWidth="88" Click="OnScenarioClick"
+                                        IsEnabled="{x:Bind Model.IsRunning, Mode=OneWay}" />
+                            </Grid>
+                            <c:LevelMeter x:Name="ScenarioMeter" Visibility="Collapsed" />
+                            <c:ParameterChoice Key="EventFrequency" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Content="{l:Text Key=Home_Doubling}" Click="OnDoubling"
+                                        ToolTipService.ToolTip="{l:Text Key=Home_DoublingHelp}"
+                                        IsEnabled="{x:Bind Model.IsRunning, Mode=OneWay}" />
+                                <ToggleButton x:Name="BatteryButton" Content="{l:Text Key=Home_Battery}" Click="OnBattery"
+                                              ToolTipService.ToolTip="{l:Text Key=Home_BatteryHelp}"
+                                              IsChecked="{x:Bind Checked(Model.IsBatteryLow), Mode=OneWay}"
+                                              IsEnabled="{x:Bind Model.IsRunning, Mode=OneWay}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

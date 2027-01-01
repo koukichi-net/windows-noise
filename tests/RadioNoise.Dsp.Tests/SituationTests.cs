@@ -20,11 +20,11 @@ public class SituationTests
 
         Assert.InRange(CnrAfter(0.75), 35 - 13.5 - 2, 35 - 13.5 + 2);
         Assert.InRange(CnrAfter(0.85), 6, 10);
-        Assert.Equal((int)ScenarioId.Tunnel, processor.Meters.Scenario);
+        Assert.Equal(ScenarioId.Tunnel, processor.CurrentScenario);
         Assert.InRange(CnrAfter(7.8), 6, 10);
         Assert.InRange(CnrAfter(1.7), 33, 37);
         CnrAfter(1.2);
-        Assert.Equal(-1, processor.Meters.Scenario);
+        Assert.Null(processor.CurrentScenario);
     }
 
     [Fact]

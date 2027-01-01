@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="LanguageCode" xml:space="preserve"><value>en</value></data>
+  <data name="AppName" xml:space="preserve"><value>Windows Noise</value></data>
+  <data name="Nav_Home" xml:space="preserve"><value>Home</value></data>
+  <data name="Nav_Detail" xml:space="preserve"><value>Advanced</value></data>
+  <data name="Nav_Devices" xml:space="preserve"><value>Devices</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Common_Reset" xml:space="preserve"><value>Reset to default</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Common_Start" xml:space="preserve"><value>Start</value></data>
+  <data name="Common_Stop" xml:space="preserve"><value>Stop</value></data>
+  <data name="Engine_Stopped" xml:space="preserve"><value>Stopped</value></data>
+  <data name="Engine_Starting" xml:space="preserve"><value>Starting</value></data>
+  <data name="Engine_Running" xml:space="preserve"><value>Running</value></data>
+  <data name="Engine_Stopping" xml:space="preserve"><value>Stopping</value></data>
+  <data name="Engine_WaitingForDevice" xml:space="preserve"><value>Waiting for a device</value></data>
+  <data name="Engine_Failed" xml:space="preserve"><value>Could not start</value></data>
+  <data name="Engine_StartButton" xml:space="preserve"><value>Start</value></data>
+  <data name="Engine_StopButton" xml:space="preserve"><value>Stop</value></data>
+  <data name="Error_NoInput" xml:space="preserve"><value>No microphone was found. Check the connection or choose another microphone.</value></data>
+  <data name="Error_NoOutput" xml:space="preserve"><value>The virtual microphone output was not found. Install VB-CABLE or choose an output device.</value></data>
+  <data name="Error_MicrophoneDenied" xml:space="preserve"><value>Windows does not allow desktop apps to use the microphone.</value></data>
+  <data name="Error_DeviceLost" xml:space="preserve"><value>The device was disconnected. Audio resumes when you reconnect it.</value></data>
+  <data name="Error_DeviceBusy" xml:space="preserve"><value>Another app has exclusive use of the device. Close that app or choose another device.</value></data>
+  <data name="Error_Unknown" xml:space="preserve"><value>The audio device could not be opened.</value></data>
+  <data name="Error_OpenPrivacy" xml:space="preserve"><value>Open microphone settings</value></data>
+  <data name="Error_OpenDevices" xml:space="preserve"><value>Choose devices</value></data>
+  <data name="Device_DefaultMicrophone" xml:space="preserve"><value>Windows default microphone</value></data>
+  <data name="Device_NotFound" xml:space="preserve"><value>Not found</value></data>
+  <data name="Home_Input" xml:space="preserve"><value>Input</value></data>
+  <data name="Home_Output" xml:space="preserve"><value>Output</value></data>
+  <data name="Home_SMeter" xml:space="preserve"><value>S-meter</value></data>
+  <data name="Home_Preset" xml:space="preserve"><value>Preset</value></data>
+  <data name="Home_Modified" xml:space="preserve"><value>(modified)</value></data>
+  <data name="Home_PresetMenu" xml:space="preserve"><value>Preset actions</value></data>
+  <data name="Home_Revert" xml:space="preserve"><value>Discard changes</value></data>
+  <data name="Home_SavePreset" xml:space="preserve"><value>Save as</value></data>
+  <data name="Home_DeletePreset" xml:space="preserve"><value>Delete this preset</value></data>
+  <data name="Home_DeleteConfirm" xml:space="preserve"><value>"{0}" will be deleted. This cannot be undone.</value></data>
+  <data name="Home_PresetName" xml:space="preserve"><value>Preset name</value></data>
+  <data name="Home_Import" xml:space="preserve"><value>Import from a file</value></data>
+  <data name="Home_Export" xml:space="preserve"><value>Export to a file</value></data>
+  <data name="Home_FileError" xml:space="preserve"><value>The file could not be read or saved</value></data>
+  <data name="Home_FileErrorHelp" xml:space="preserve"><value>Check that the file is a preset from this app and that you can write to the folder.</value></data>
+  <data name="Home_Test" xml:space="preserve"><value>Sound check</value></data>
+  <data name="Home_TestTransmit" xml:space="preserve"><value>Test transmission (3 s)</value></data>
+  <data name="Home_TestHelp" xml:space="preserve"><value>Transmits a built-in voice-like sound without the microphone. Turn on the monitor to hear the processed sound in your headphones.</value></data>
+  <data name="Home_Monitor" xml:space="preserve"><value>Monitor</value></data>
+  <data name="Home_Simple" xml:space="preserve"><value>Quick adjustments</value></data>
+  <data name="Home_Effects" xml:space="preserve"><value>Effects</value></data>
+  <data name="Home_Scenario" xml:space="preserve"><value>Scenario</value></data>
+  <data name="Home_Doubling" xml:space="preserve"><value>Another station talks over</value></data>
+  <data name="Home_DoublingHelp" xml:space="preserve"><value>Simulates another station transmitting on the same frequency for 1.5 seconds.</value></data>
+  <data name="Home_Battery" xml:space="preserve"><value>Low battery</value></data>
+  <data name="Home_BatteryHelp" xml:space="preserve"><value>The battery drains as you transmit until the radio stops working. Press again to restore it.</value></data>
+  <data name="Scenario_MovingAway" xml:space="preserve"><value>Moving away</value></data>
+  <data name="Scenario_Approaching" xml:space="preserve"><value>Approaching</value></data>
+  <data name="Scenario_Tunnel" xml:space="preserve"><value>Through a tunnel</value></data>
+  <data name="Scenario_UrbanCanyon" xml:space="preserve"><value>Driving between buildings</value></data>
+  <data name="Scenario_Mountains" xml:space="preserve"><value>Driving through mountains</value></data>
+  <data name="Tx_Idle" xml:space="preserve"><value>Standby</value></data>
+  <data name="Tx_RampUp" xml:space="preserve"><value>Transmitting</value></data>
+  <data name="Tx_StartTone" xml:space="preserve"><value>Transmitting (start tone)</value></data>
+  <data name="Tx_Talking" xml:space="preserve"><value>Transmitting</value></data>
+  <data name="Tx_TimeoutTone" xml:space="preserve"><value>Transmitting (timeout tone)</value></data>
+  <data name="Tx_EndTone" xml:space="preserve"><value>Transmitting (end tone)</value></data>
+  <data name="Tx_CarrierHold" xml:space="preserve"><value>Transmitting</value></data>
+  <data name="Tx_Tail" xml:space="preserve"><value>Squelch tail</value></data>
+  <data name="Squelch_Open" xml:space="preserve"><value>Squelch open</value></data>
+  <data name="Squelch_Closed" xml:space="preserve"><value>Squelch closed</value></data>
+  <data name="Notice_TimedOut" xml:space="preserve"><value>Transmission time limit reached. Stop talking or release the key.</value></data>
+  <data name="Notice_Timeout" xml:space="preserve"><value>Transmission ends in {0} s.</value></data>
+  <data name="Notice_Battery" xml:space="preserve"><value>Battery {0} %</value></data>
+  <data name="Notice_BatteryDead" xml:space="preserve"><value>The battery is empty. It recovers a little when you stop transmitting.</value></data>
+  <data name="Detail_Help" xml:space="preserve"><value>Changes apply immediately. Double-click a slider to reset it.</value></data>
+  <data name="Detail_Interferer1" xml:space="preserve"><value>Interferer 1</value></data>
+  <data name="Detail_Interferer2" xml:space="preserve"><value>Interferer 2</value></data>
+  <data name="Section_Radio" xml:space="preserve"><value>Mode and radio</value></data>
+  <data name="Section_Radio_Help" xml:space="preserve"><value>Modulation and the boxy sound of the radio's microphone and speaker.</value></data>
+  <data name="Section_Receiver" xml:space="preserve"><value>A. Receiver noise and squelch</value></data>
+  <data name="Section_Receiver_Help" xml:space="preserve"><value>Weaker signals add hiss and popping, then break up the voice.</value></data>
+  <data name="Section_Propagation" xml:space="preserve"><value>B. Propagation</value></data>
+  <data name="Section_Propagation_Help" xml:space="preserve"><value>Movement, buildings and the ionosphere make the sound flutter or slowly fade.</value></data>
+  <data name="Section_Noise" xml:space="preserve"><value>C. External noise</value></data>
+  <data name="Section_Noise_Help" xml:space="preserve"><value>Engine crackle, power line buzz, lightning crashes and switch clicks.</value></data>
+  <data name="Section_Interference" xml:space="preserve"><value>D. Interference</value></data>
+  <data name="Section_Interference_Help" xml:space="preserve"><value>Other voices overlap, or whistles and sweeping tones mix in.</value></data>
+  <data name="Section_Keying" xml:space="preserve"><value>E. Start and end of transmission</value></data>
+  <data name="Section_Keying_Help" xml:space="preserve"><value>Clicks and beeps around a transmission and the noise burst before the squelch closes.</value></data>
+  <data name="Section_Effects" xml:space="preserve"><value>Effects</value></data>
+  <data name="Section_Effects_Help" xml:space="preserve"><value>Scenarios, occasional events and the transmission time limit.</value></data>
+  <data name="Section_Output" xml:space="preserve"><value>Output</value></data>
+  <data name="Section_Output_Help" xml:space="preserve"><value>The amount of unprocessed voice and the output volume.</value></data>
+  <data name="P_Mode" xml:space="preserve"><value>Mode</value></data>
+  <data name="P_ModulationDepthDb" xml:space="preserve"><value>Modulation depth</value></data>
+  <data name="P_InputGainDb" xml:space="preserve"><value>Microphone gain</value></data>
+  <data name="P_MicAgc" xml:space="preserve"><value>Microphone auto level</value></data>
+  <data name="P_MicTone" xml:space="preserve"><value>Microphone tone</value></data>
+  <data name="P_SpeakerTone" xml:space="preserve"><value>Speaker tone</value></data>
+  <data name="P_SpeakerDriveDb" xml:space="preserve"><value>Speaker distortion</value></data>
+  <data name="P_Ctcss" xml:space="preserve"><value>CTCSS tone</value></data>
+  <data name="P_CtcssHz" xml:space="preserve"><value>CTCSS frequency</value></data>
+  <data name="P_CtcssLeak" xml:space="preserve"><value>CTCSS leak (hum)</value></data>
+  <data name="P_Alternator" xml:space="preserve"><value>Alternator whine</value></data>
+  <data name="P_AlternatorLevelDb" xml:space="preserve"><value>Alternator whine level</value></data>
+  <data name="P_TuningOffsetHz" xml:space="preserve"><value>Tuning offset</value></data>
+  <data name="P_AgcReleaseMs" xml:space="preserve"><value>Receiver AGC release</value></data>
+  <data name="P_Signal" xml:space="preserve"><value>Signal strength</value></data>
+  <data name="P_SquelchDepth" xml:space="preserve"><value>Squelch level</value></data>
+  <data name="P_SquelchOpen" xml:space="preserve"><value>Keep squelch open</value></data>
+  <data name="P_ToneSquelch" xml:space="preserve"><value>Tone squelch</value></data>
+  <data name="P_DopplerHz" xml:space="preserve"><value>Fading speed</value></data>
+  <data name="P_LineOfSight" xml:space="preserve"><value>Line of sight</value></data>
+  <data name="P_ShadowSigmaDb" xml:space="preserve"><value>Shadowing depth</value></data>
+  <data name="P_ShadowSeconds" xml:space="preserve"><value>Shadowing period</value></data>
+  <data name="P_QsbDepthDb" xml:space="preserve"><value>QSB (slow fading) depth</value></data>
+  <data name="P_QsbPeriodSeconds" xml:space="preserve"><value>QSB period</value></data>
+  <data name="P_MultipathLevel" xml:space="preserve"><value>Multipath level</value></data>
+  <data name="P_MultipathDelayMs" xml:space="preserve"><value>Multipath delay</value></data>
+  <data name="P_MultipathDopplerHz" xml:space="preserve"><value>Multipath fading speed</value></data>
+  <data name="P_NoiseAmount" xml:space="preserve"><value>External noise</value></data>
+  <data name="P_IgnitionDb" xml:space="preserve"><value>Ignition noise level</value></data>
+  <data name="P_IgnitionRpm" xml:space="preserve"><value>Engine speed</value></data>
+  <data name="P_IgnitionCylinders" xml:space="preserve"><value>Cylinders</value></data>
+  <data name="P_PowerLineDb" xml:space="preserve"><value>Power line noise level</value></data>
+  <data name="P_MainsHz" xml:space="preserve"><value>Mains frequency</value></data>
+  <data name="P_StaticRate" xml:space="preserve"><value>Static (lightning) rate</value></data>
+  <data name="P_StaticDb" xml:space="preserve"><value>Static level</value></data>
+  <data name="P_ContactRate" xml:space="preserve"><value>Switch click rate</value></data>
+  <data name="P_ContactDb" xml:space="preserve"><value>Switch click level</value></data>
+  <data name="P_InterferenceEnabled" xml:space="preserve"><value>Enable interference</value></data>
+  <data name="P_Kind" xml:space="preserve"><value>Type</value></data>
+  <data name="P_DesiredToUndesiredDb" xml:space="preserve"><value>Level below your signal (lower is stronger)</value></data>
+  <data name="P_OffsetHz" xml:space="preserve"><value>Frequency offset</value></data>
+  <data name="P_Intermittent" xml:space="preserve"><value>Intermittent</value></data>
+  <data name="P_MeanOnSeconds" xml:space="preserve"><value>Average on time</value></data>
+  <data name="P_MeanOffSeconds" xml:space="preserve"><value>Average off time</value></data>
+  <data name="P_IndependentFading" xml:space="preserve"><value>Fade independently</value></data>
+  <data name="P_SweepRangeHz" xml:space="preserve"><value>Sweep range</value></data>
+  <data name="P_SweepRateHz" xml:space="preserve"><value>Sweep rate</value></data>
+  <data name="P_Keying" xml:space="preserve"><value>Keying</value></data>
+  <data name="P_VoxThresholdDb" xml:space="preserve"><value>VOX threshold</value></data>
+  <data name="P_VoxHoldMs" xml:space="preserve"><value>VOX hold time</value></data>
+  <data name="P_VoxLookaheadMs" xml:space="preserve"><value>VOX look-ahead</value></data>
+  <data name="P_KeyClick" xml:space="preserve"><value>Key clicks</value></data>
+  <data name="P_KeyClickOffsetHz" xml:space="preserve"><value>Key click offset</value></data>
+  <data name="P_StartTone" xml:space="preserve"><value>Start tone</value></data>
+  <data name="P_EndTone" xml:space="preserve"><value>End tone</value></data>
+  <data name="P_CustomEndToneHz" xml:space="preserve"><value>Custom end tone pitch</value></data>
+  <data name="P_CustomEndToneMs" xml:space="preserve"><value>Custom end tone length</value></data>
+  <data name="P_ToneLevelPercent" xml:space="preserve"><value>Tone level</value></data>
+  <data name="P_CarrierHoldMs" xml:space="preserve"><value>Silence after voice</value></data>
+  <data name="P_SquelchTail" xml:space="preserve"><value>Squelch tail</value></data>
+  <data name="P_CustomTailMs" xml:space="preserve"><value>Custom tail length</value></data>
+  <data name="P_TailLevelDb" xml:space="preserve"><value>Tail level</value></data>
+  <data name="P_ScenarioRepeat" xml:space="preserve"><value>Repeat the scenario</value></data>
+  <data name="P_ScenarioClockAlways" xml:space="preserve"><value>Advance the scenario while idle</value></data>
+  <data name="P_EventFrequency" xml:space="preserve"><value>Random events</value></data>
+  <data name="P_EventDropout" xml:space="preserve"><value>Brief dropouts</value></data>
+  <data name="P_EventLightning" xml:space="preserve"><value>Nearby lightning</value></data>
+  <data name="P_EventBreakIn" xml:space="preserve"><value>Break-in by another station</value></data>
+  <data name="P_EventBeat" xml:space="preserve"><value>Beat tones</value></data>
+  <data name="P_EventContact" xml:space="preserve"><value>Loose contact</value></data>
+  <data name="P_TimeoutEnabled" xml:space="preserve"><value>Limit transmission time</value></data>
+  <data name="P_TimeoutSeconds" xml:space="preserve"><value>Time limit</value></data>
+  <data name="P_TimeoutWarning" xml:space="preserve"><value>Warning tone before the limit</value></data>
+  <data name="P_TimeoutPenaltySeconds" xml:space="preserve"><value>Wait before transmitting again</value></data>
+  <data name="P_DoublingDuDb" xml:space="preserve"><value>Level below your signal when talked over</value></data>
+  <data name="P_DryMixPercent" xml:space="preserve"><value>Unprocessed voice</value></data>
+  <data name="P_OutputGainDb" xml:space="preserve"><value>Output volume</value></data>
+  <data name="P_Speed" xml:space="preserve"><value>Movement speed</value></data>
+  <data name="P_Interference" xml:space="preserve"><value>Interference</value></data>
+  <data name="O_Mode_FmNarrow" xml:space="preserve"><value>Narrow FM (business radio)</value></data>
+  <data name="O_Mode_FmWide" xml:space="preserve"><value>Wide FM (amateur radio)</value></data>
+  <data name="O_Mode_Am" xml:space="preserve"><value>AM (aviation, CB)</value></data>
+  <data name="O_Mode_Ssb" xml:space="preserve"><value>SSB (shortwave)</value></data>
+  <data name="O_Keying_Vox" xml:space="preserve"><value>Voice activated (VOX)</value></data>
+  <data name="O_Keying_PttHold" xml:space="preserve"><value>Hold a key</value></data>
+  <data name="O_Keying_PttToggle" xml:space="preserve"><value>Toggle with a key</value></data>
+  <data name="O_Keying_Always" xml:space="preserve"><value>Always transmit</value></data>
+  <data name="O_StartTone_None" xml:space="preserve"><value>None</value></data>
+  <data name="O_StartTone_Beep" xml:space="preserve"><value>Beep</value></data>
+  <data name="O_StartTone_Quindar" xml:space="preserve"><value>Quindar tone</value></data>
+  <data name="O_StartTone_DataBurst" xml:space="preserve"><value>Data burst</value></data>
+  <data name="O_EndTone_None" xml:space="preserve"><value>None</value></data>
+  <data name="O_EndTone_Beep" xml:space="preserve"><value>Beep</value></data>
+  <data name="O_EndTone_HighBeep" xml:space="preserve"><value>High beep</value></data>
+  <data name="O_EndTone_TwoToneDown" xml:space="preserve"><value>Two-tone (falling)</value></data>
+  <data name="O_EndTone_TwoToneUp" xml:space="preserve"><value>Two-tone (rising)</value></data>
+  <data name="O_EndTone_Quindar" xml:space="preserve"><value>Quindar tone</value></data>
+  <data name="O_EndTone_Custom" xml:space="preserve"><value>Custom</value></data>
+  <data name="O_SquelchTail_None" xml:space="preserve"><value>None</value></data>
+  <data name="O_SquelchTail_Short" xml:space="preserve"><value>Short</value></data>
+  <data name="O_SquelchTail_Standard" xml:space="preserve"><value>Standard</value></data>
+  <data name="O_SquelchTail_Long" xml:space="preserve"><value>Long</value></data>
+  <data name="O_SquelchTail_Custom" xml:space="preserve"><value>Custom</value></data>
+  <data name="O_EventFrequency_None" xml:space="preserve"><value>None</value></data>
+  <data name="O_EventFrequency_Rare" xml:space="preserve"><value>Rare</value></data>
+  <data name="O_EventFrequency_Normal" xml:space="preserve"><value>Normal</value></data>
+  <data name="O_EventFrequency_Frequent" xml:space="preserve"><value>Frequent</value></data>
+  <data name="O_Kind_None" xml:space="preserve"><value>None</value></data>
+  <data name="O_Kind_VoiceFm" xml:space="preserve"><value>Other voice (FM)</value></data>
+  <data name="O_Kind_VoiceAm" xml:space="preserve"><value>Other voice (AM)</value></data>
+  <data name="O_Kind_Carrier" xml:space="preserve"><value>Carrier (whistle)</value></data>
+  <data name="O_Kind_SweepingCarrier" xml:space="preserve"><value>Sweeping carrier</value></data>
+  <data name="Devices_NoCable" xml:space="preserve"><value>The virtual microphone output was not found</value></data>
+  <data name="Devices_NoCableHelp" xml:space="preserve"><value>Install VB-CABLE and press Refresh, or choose an output device. The guide shows the steps.</value></data>
+  <data name="Devices_Input" xml:space="preserve"><value>Microphone</value></data>
+  <data name="Devices_Output" xml:space="preserve"><value>Virtual microphone output</value></data>
+  <data name="Devices_OutputHelp" xml:space="preserve"><value>For VB-CABLE, choose "CABLE Input" here and "CABLE Output" as the microphone in your voice chat app.</value></data>
+  <data name="Devices_Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Devices_Guide" xml:space="preserve"><value>Open the guide</value></data>
+  <data name="Devices_Monitor" xml:space="preserve"><value>Monitor device</value></data>
+  <data name="Devices_MonitorGain" xml:space="preserve"><value>Monitor volume (dB)</value></data>
+  <data name="Devices_MonitorHelp" xml:space="preserve"><value>Plays the processed sound to you. Use headphones so the microphone does not pick it up.</value></data>
+  <data name="Devices_Raw" xml:space="preserve"><value>Bypass microphone processing</value></data>
+  <data name="Devices_RawHelp" xml:space="preserve"><value>Avoids noise suppression by Windows and drivers. Unsupported microphones are captured normally.</value></data>
+  <data name="Devices_LowLatency" xml:space="preserve"><value>Low latency mode</value></data>
+  <data name="Devices_LowLatencyHelp" xml:space="preserve"><value>Reduces delay but uses more CPU. Leave this off while gaming.</value></data>
+  <data name="Devices_Diagnostics" xml:space="preserve"><value>Diagnostics</value></data>
+  <data name="Devices_DiagnosticsFormat" xml:space="preserve"><value>Latency {0:0.0} ms, {1} underruns, {2} overruns, signal processing load {3:0.00} % of one core</value></data>
+  <data name="Settings_Keys" xml:space="preserve"><value>Transmission and keys</value></data>
+  <data name="Settings_KeysHelp" xml:space="preserve"><value>Keys work while you play, and the game still receives them. If keys do not work while an app running as administrator is in front, use VOX.</value></data>
+  <data name="Settings_App" xml:space="preserve"><value>App</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>Theme</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Settings_LanguageHelp" xml:space="preserve"><value>The language changes the next time you start the app.</value></data>
+  <data name="Settings_AutoStart" xml:space="preserve"><value>Start processing when the app opens</value></data>
+  <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Minimize to the notification area</value></data>
+  <data name="Settings_CloseToTray" xml:space="preserve"><value>Close to the notification area</value></data>
+  <data name="Settings_About" xml:space="preserve"><value>About</value></data>
+  <data name="Settings_Cable" xml:space="preserve"><value>This app uses VB-CABLE by VB-Audio Software as the virtual microphone. VB-CABLE is donationware and is not included. If you find it useful, you can donate on the official site.</value></data>
+  <data name="Settings_Libraries" xml:space="preserve"><value>Libraries: .NET (MIT), Windows App SDK (Microsoft Software License Terms), CommunityToolkit.Mvvm (MIT)</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Use Windows setting</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Language_System" xml:space="preserve"><value>Use Windows language</value></data>
+  <data name="Key_Ptt" xml:space="preserve"><value>Transmit (PTT)</value></data>
+  <data name="Key_Scenario" xml:space="preserve"><value>Start or stop the scenario</value></data>
+  <data name="Key_Doubling" xml:space="preserve"><value>Another station talks over (hold)</value></data>
+  <data name="Key_Battery" xml:space="preserve"><value>Toggle low battery</value></data>
+  <data name="Key_Engine" xml:space="preserve"><value>Start or stop processing</value></data>
+  <data name="Key_Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="Key_ClearFor" xml:space="preserve"><value>Clear the key for {0}</value></data>
+  <data name="Key_Press" xml:space="preserve"><value>Press a key</value></data>
+  <data name="Key_None" xml:space="preserve"><value>Not assigned</value></data>
+  <data name="Key_Mouse1" xml:space="preserve"><value>Mouse side button 1</value></data>
+  <data name="Key_Mouse2" xml:space="preserve"><value>Mouse side button 2</value></data>
+  <data name="Key_Mouse3" xml:space="preserve"><value>Middle mouse button</value></data>
+  <data name="Tray_Open" xml:space="preserve"><value>Open</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Exit</value></data>
+  <data name="Guide_Title" xml:space="preserve"><value>Before you start</value></data>
+  <data name="Guide_Install" xml:space="preserve"><value>Download and install VB-CABLE from the official site (www.vb-cable.com), then restart Windows. VB-CABLE is donationware.</value></data>
+  <data name="Guide_OpenSite" xml:space="preserve"><value>Open the official site</value></data>
+  <data name="Guide_Chat" xml:space="preserve"><value>Voice chat app settings</value></data>
+  <data name="Guide_SelectCable" xml:space="preserve"><value>Choose "CABLE Output" as the input device (microphone).</value></data>
+  <data name="Guide_DisableSuppression" xml:space="preserve"><value>Turn off noise suppression, echo cancellation, automatic gain control and automatic input sensitivity. They remove the added noise and end tones.</value></data>
+  <data name="Guide_NotDefault" xml:space="preserve"><value>Do not make "CABLE Input" the default Windows playback device, or others will hear your game and music.</value></data>
+  <data name="Guide_UseMonitor" xml:space="preserve"><value>Use Monitor on the Home page to hear how you sound.</value></data>
+  <data name="Guide_Valorant" xml:space="preserve"><value>Using it with VALORANT</value></data>
+  <data name="Guide_ValorantCheck" xml:space="preserve"><value>After installing VB-CABLE, start VALORANT and check that no warning appears. If a warning names a VB-CABLE file, uninstall VB-CABLE. This app then cannot be used with VALORANT.</value></data>
+  <data name="Guide_ValorantDevice" xml:space="preserve"><value>In Settings &gt; Audio &gt; Voice Chat, set the input device to "CABLE Output". Leave the output device set to your headphones.</value></data>
+  <data name="Guide_ValorantPtt" xml:space="preserve"><value>With push-to-talk in the game, transmission stops as soon as you release the key and the end tone is not sent. Keep holding the key for about a second after you finish talking, and set Keying to VOX and VOX hold time to 300 ms in this app.</value></data>
+  <data name="Guide_ValorantManners" xml:space="preserve"><value>Loud noise or end tones can annoy other players and may get you reported. Keep the volume modest.</value></data>
+</root>

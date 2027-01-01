@@ -6,7 +6,7 @@ public sealed class RadioMeters
     private float _inputPeak = -100, _inputRms = -100, _outputPeak = -100, _outputRms = -100;
     private float _rssi, _sMeter, _cnr, _load;
     private float _timeout = -1, _battery = -1, _scenarioProgress;
-    private int _state, _scenario = -1;
+    private int _state;
     private bool _squelchOpen, _limiter, _timedOut;
 
     public float InputPeakDb { get => Volatile.Read(ref _inputPeak); internal set => Volatile.Write(ref _inputPeak, value); }
@@ -33,9 +33,6 @@ public sealed class RadioMeters
 
     /// <summary>電池残量(0 から 1)。演出がオフなら負の値。</summary>
     public float Battery { get => Volatile.Read(ref _battery); internal set => Volatile.Write(ref _battery, value); }
-
-    /// <summary>実行中のシナリオの番号。なければ -1。</summary>
-    public int Scenario { get => Volatile.Read(ref _scenario); internal set => Volatile.Write(ref _scenario, value); }
 
     public float ScenarioProgress { get => Volatile.Read(ref _scenarioProgress); internal set => Volatile.Write(ref _scenarioProgress, value); }
 
