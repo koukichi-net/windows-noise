@@ -47,6 +47,10 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 ; 前の版のファイルが混ざると起動しないことがあるので、入れ替える前に消す。
 Type: filesandordirs; Name: "{app}\*"
 
+[UninstallDelete]
+; 上書きした後は、フォルダーを作った記録が残らないので、自分で消す。
+Type: dirifempty; Name: "{app}"
+
 [Files]
 Source: "{#Source}\*"; DestDir: "{app}"; Excludes: "*.pdb"; Flags: ignoreversion recursesubdirs createallsubdirs
 

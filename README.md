@@ -12,7 +12,7 @@
 ## 使い方
 
 1. 公式サイトから VB-CABLE を入れ、Windows を再起動します。
-2. `WindowsNoise.exe` を起動します。仮想マイクの出力先には「CABLE Input」が自動で選ばれます。
+2. `WindowsNoise-Setup.exe` でアプリを入れ、スタートメニューの「Windows Noise」を起動します。管理者権限は要りません。仮想マイクの出力先には「CABLE Input」が自動で選ばれます。
 3. ボイスチャットアプリの入力デバイスを「CABLE Output」にし、ノイズ抑制、エコー除去、自動音量調整を切ります。
 4. 「開始」を押し、プリセットを選んで話します。
 
@@ -30,6 +30,12 @@ Windows と .NET 10 SDK が必要です。
 
 ```
 dotnet publish src/RadioNoise.App -c Release -r win-x64 -o publish/WindowsNoise
+```
+
+インストーラーを作るには [Inno Setup 6](https://jrsoftware.org/isinfo.php) も必要です。
+
+```
+./tools/build-installer.ps1 -Source publish/WindowsNoise -OutDir publish-installer
 ```
 
 信号処理とコマンドライン版は Linux や macOS でも動きます。
