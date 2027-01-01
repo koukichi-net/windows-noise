@@ -98,7 +98,7 @@ try {
     foreach ($set in $sets) {
         Write-Settings @{
             language = $set.language; theme = $set.theme; guideShown = $true; autoStart = $true
-            preset = 'mobile'; parameters = @{ keying = 'PttHold' }
+            preset = 'vehicle'; parameters = @{ keying = 'PttHold' }
         }
         $process = Start-App
         $handle = $process.MainWindowHandle
