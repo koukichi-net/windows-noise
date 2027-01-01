@@ -270,4 +270,7 @@
   <data name="Guide_ValorantDevice" xml:space="preserve"><value>「設定」→「オーディオ」→「ボイスチャット」で、入力デバイスを「CABLE Output」にします。出力デバイスはヘッドホンのままにします。</value></data>
   <data name="Guide_ValorantPtt" xml:space="preserve"><value>ゲーム側がプッシュトゥトークの場合、ゲームのキーを離すとすぐに送信が止まり、終了音は相手に届きません。話し終えてから 1 秒ほどキーを押したままにし、このアプリの「送信の切り替え方」を VOX、「VOX の保持時間」を 300 ms にしてください。</value></data>
   <data name="Guide_ValorantManners" xml:space="preserve"><value>ノイズや終了音が大きすぎると、ほかのプレイヤーの迷惑になり、通報されるおそれがあります。控えめな音量にしてください。</value></data>
+  <data name="Common_On" xml:space="preserve"><value>オン</value></data>
+  <data name="Common_Off" xml:space="preserve"><value>オフ</value></data>
+  <data name="Devices_Choose" xml:space="preserve"><value>選んでください</value></data>
 </root>

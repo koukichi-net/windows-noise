@@ -28,9 +28,9 @@
                     <ComboBox x:Name="LanguageBox" Header="{l:Text Key=Settings_Language}" MinWidth="220" SelectionChanged="OnLanguageChanged" />
                     <TextBlock Text="{l:Text Key=Settings_LanguageHelp}" Style="{StaticResource SecondaryTextStyle}" />
                     <ComboBox x:Name="MainsBox" Header="{l:Text Key=P_MainsHz}" MinWidth="220" SelectionChanged="OnMainsChanged" />
-                    <ToggleSwitch x:Name="AutoStartSwitch" Header="{l:Text Key=Settings_AutoStart}" Toggled="OnToggled" />
-                    <ToggleSwitch x:Name="MinimizeSwitch" Header="{l:Text Key=Settings_MinimizeToTray}" Toggled="OnToggled" />
-                    <ToggleSwitch x:Name="CloseSwitch" Header="{l:Text Key=Settings_CloseToTray}" Toggled="OnToggled" />
+                    <ToggleSwitch x:Name="AutoStartSwitch" Header="{l:Text Key=Settings_AutoStart}" OnContent="{l:Text Key=Common_On}" OffContent="{l:Text Key=Common_Off}" Toggled="OnToggled" />
+                    <ToggleSwitch x:Name="MinimizeSwitch" Header="{l:Text Key=Settings_MinimizeToTray}" OnContent="{l:Text Key=Common_On}" OffContent="{l:Text Key=Common_Off}" Toggled="OnToggled" />
+                    <ToggleSwitch x:Name="CloseSwitch" Header="{l:Text Key=Settings_CloseToTray}" OnContent="{l:Text Key=Common_On}" OffContent="{l:Text Key=Common_Off}" Toggled="OnToggled" />
                 </StackPanel>
             </Grid>
 

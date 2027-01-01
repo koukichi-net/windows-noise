@@ -48,7 +48,7 @@ public sealed partial class DevicesPage : Page
         MonitorGain.Value = settings.MonitorGainDb;
         RawSwitch.IsOn = settings.RawCapture;
         LowLatencySwitch.IsOn = settings.LowLatency;
-        CableBar.IsOpen = model.IsCableMissing;
+        CableBar.Visibility = model.IsCableMissing ? Visibility.Visible : Visibility.Collapsed;
         _refreshing = false;
     }
 

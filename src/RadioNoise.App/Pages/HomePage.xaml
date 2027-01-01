@@ -5,24 +5,23 @@
     xmlns:c="using:RadioNoise.App.Controls"
     xmlns:l="using:RadioNoise.App.Services">
     <ScrollViewer HorizontalScrollMode="Disabled">
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup>
+                <VisualState x:Name="Narrow" />
+                <VisualState x:Name="Wide">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="860" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="RightColumn.Width" Value="*" />
+                        <Setter Target="Columns.ColumnSpacing" Value="12" />
+                        <Setter Target="RightCards.(Grid.Row)" Value="0" />
+                        <Setter Target="RightCards.(Grid.Column)" Value="1" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
         <StackPanel Style="{StaticResource PageContentStyle}">
-            <VisualStateManager.VisualStateGroups>
-                <VisualStateGroup>
-                    <VisualState x:Name="Narrow" />
-                    <VisualState x:Name="Wide">
-                        <VisualState.StateTriggers>
-                            <AdaptiveTrigger MinWindowWidth="860" />
-                        </VisualState.StateTriggers>
-                        <VisualState.Setters>
-                            <Setter Target="RightColumn.Width" Value="*" />
-                            <Setter Target="Columns.ColumnSpacing" Value="12" />
-                            <Setter Target="RightCards.(Grid.Row)" Value="0" />
-                            <Setter Target="RightCards.(Grid.Column)" Value="1" />
-                        </VisualState.Setters>
-                    </VisualState>
-                </VisualStateGroup>
-            </VisualStateManager.VisualStateGroups>
-
             <!-- 状態の帯 -->
             <Grid Style="{StaticResource CardStyle}" ColumnSpacing="16">
                 <Grid.ColumnDefinitions>
@@ -49,7 +48,8 @@
             </Grid>
 
             <InfoBar x:Name="ErrorBar" IsClosable="False" Severity="Error"
-                     IsOpen="{x:Bind HasText(Model.ErrorText), Mode=OneWay}" Message="{x:Bind Model.ErrorText, Mode=OneWay}">
+                     IsOpen="{x:Bind HasText(Model.ErrorText), Mode=OneWay}"
+                     Visibility="{x:Bind HasText(Model.ErrorText), Mode=OneWay}" Message="{x:Bind Model.ErrorText, Mode=OneWay}">
                 <InfoBar.ActionButton>
                     <Button x:Name="ErrorAction" Content="{x:Bind ErrorActionLabel(Model.Error), Mode=OneWay}"
                             Visibility="{x:Bind ErrorActionVisibility(Model.Error), Mode=OneWay}" Click="OnErrorAction" />

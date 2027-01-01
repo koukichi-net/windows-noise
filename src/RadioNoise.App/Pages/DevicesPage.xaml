@@ -7,15 +7,15 @@
         <StackPanel Style="{StaticResource PageContentStyle}">
             <TextBlock Text="{l:Text Key=Nav_Devices}" Style="{StaticResource PageTitleStyle}" />
 
-            <InfoBar x:Name="CableBar" Severity="Warning" IsClosable="False"
+            <InfoBar x:Name="CableBar" Visibility="Collapsed" IsOpen="True" Severity="Warning" IsClosable="False"
                      Title="{l:Text Key=Devices_NoCable}" Message="{l:Text Key=Devices_NoCableHelp}" />
 
             <Grid Style="{StaticResource CardStyle}">
                 <StackPanel Spacing="16">
-                    <ComboBox x:Name="InputBox" Header="{l:Text Key=Devices_Input}" HorizontalAlignment="Stretch"
+                    <ComboBox x:Name="InputBox" PlaceholderText="{l:Text Key=Devices_Choose}" Header="{l:Text Key=Devices_Input}" HorizontalAlignment="Stretch"
                               DisplayMemberPath="Name" SelectionChanged="OnInputChanged" />
                     <StackPanel Spacing="4">
-                        <ComboBox x:Name="OutputBox" Header="{l:Text Key=Devices_Output}" HorizontalAlignment="Stretch"
+                        <ComboBox x:Name="OutputBox" PlaceholderText="{l:Text Key=Devices_Choose}" Header="{l:Text Key=Devices_Output}" HorizontalAlignment="Stretch"
                                   DisplayMemberPath="Name" SelectionChanged="OnOutputChanged" />
                         <TextBlock Text="{l:Text Key=Devices_OutputHelp}" Style="{StaticResource SecondaryTextStyle}" />
                     </StackPanel>
@@ -28,9 +28,9 @@
 
             <Grid Style="{StaticResource CardStyle}">
                 <StackPanel Spacing="12">
-                    <ToggleSwitch x:Name="MonitorSwitch" Header="{l:Text Key=Home_Monitor}" Toggled="OnMonitorToggled" />
+                    <ToggleSwitch x:Name="MonitorSwitch" Header="{l:Text Key=Home_Monitor}" OnContent="{l:Text Key=Common_On}" OffContent="{l:Text Key=Common_Off}" Toggled="OnMonitorToggled" />
                     <TextBlock Text="{l:Text Key=Devices_MonitorHelp}" Style="{StaticResource SecondaryTextStyle}" />
-                    <ComboBox x:Name="MonitorBox" Header="{l:Text Key=Devices_Monitor}" HorizontalAlignment="Stretch"
+                    <ComboBox x:Name="MonitorBox" PlaceholderText="{l:Text Key=Devices_Choose}" Header="{l:Text Key=Devices_Monitor}" HorizontalAlignment="Stretch"
                               DisplayMemberPath="Name" SelectionChanged="OnMonitorChanged" />
                     <Slider x:Name="MonitorGain" Header="{l:Text Key=Devices_MonitorGain}" Minimum="-40" Maximum="0"
                             StepFrequency="1" ValueChanged="OnMonitorGainChanged" />
@@ -39,9 +39,9 @@
 
             <Grid Style="{StaticResource CardStyle}">
                 <StackPanel Spacing="12">
-                    <ToggleSwitch x:Name="RawSwitch" Header="{l:Text Key=Devices_Raw}" Toggled="OnRawToggled" />
+                    <ToggleSwitch x:Name="RawSwitch" Header="{l:Text Key=Devices_Raw}" OnContent="{l:Text Key=Common_On}" OffContent="{l:Text Key=Common_Off}" Toggled="OnRawToggled" />
                     <TextBlock Text="{l:Text Key=Devices_RawHelp}" Style="{StaticResource SecondaryTextStyle}" />
-                    <ToggleSwitch x:Name="LowLatencySwitch" Header="{l:Text Key=Devices_LowLatency}" Toggled="OnLowLatencyToggled" />
+                    <ToggleSwitch x:Name="LowLatencySwitch" Header="{l:Text Key=Devices_LowLatency}" OnContent="{l:Text Key=Common_On}" OffContent="{l:Text Key=Common_Off}" Toggled="OnLowLatencyToggled" />
                     <TextBlock Text="{l:Text Key=Devices_LowLatencyHelp}" Style="{StaticResource SecondaryTextStyle}" />
                 </StackPanel>
             </Grid>

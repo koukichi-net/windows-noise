@@ -124,4 +124,16 @@ public class SettingsTests
         Assert.Throws<ArgumentException>(() => ParameterCatalog.Apply(RadioParameters.Default, "mode", "9"));
         Assert.Throws<ArgumentException>(() => ParameterCatalog.Apply(RadioParameters.Default, "signal", "x"));
     }
+
+    [Fact]
+    public void MissingItemsGetTheirDefaults()
+    {
+        var s = SettingsSerializer.DeserializeSettings("""{"theme":"Dark","parameters":{"keying":"PttHold"}}""")!;
+        Assert.Equal(new AppSettings
+        {
+            Theme = AppTheme.Dark,
+            Parameters = RadioParameters.Default with { Keying = KeyingMode.PttHold },
+        }, s);
+        Assert.Equal(new UserPreset { Name = "a" }, SettingsSerializer.DeserializePreset("""{"name":"a"}"""));
+    }
 }

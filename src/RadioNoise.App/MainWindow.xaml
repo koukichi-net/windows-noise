@@ -24,7 +24,7 @@
         </Grid>
 
         <NavigationView x:Name="Navigation" Grid.Row="1" IsBackButtonVisible="Collapsed" IsSettingsVisible="False"
-                        OpenPaneLength="200" SelectionChanged="OnNavigation">
+                        OpenPaneLength="200" CompactModeThresholdWidth="0" SelectionChanged="OnNavigation">
             <NavigationView.MenuItems>
                 <NavigationViewItem Tag="Home" Content="{l:Text Key=Nav_Home}">
                     <NavigationViewItem.Icon><FontIcon Glyph="&#xE80F;" /></NavigationViewItem.Icon>

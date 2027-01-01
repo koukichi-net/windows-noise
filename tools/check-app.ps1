@@ -71,6 +71,18 @@ function Select-Page($root, [string] $name) {
     $item.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
 }
 
+# 縦にスクロールできる領域を最後まで送る。
+function Move-ToEnd($root) {
+    $condition = New-Object System.Windows.Automation.PropertyCondition(
+        $uia::IsScrollPatternAvailableProperty, $true)
+    $moved = $false
+    foreach ($element in $root.FindAll($scope::Descendants, $condition)) {
+        $pattern = $element.GetCurrentPattern([System.Windows.Automation.ScrollPattern]::Pattern)
+        if ($pattern.Current.VerticallyScrollable) { $pattern.SetScrollPercent(-1, 100); $moved = $true }
+    }
+    $moved
+}
+
 function Measure-Cpu($process, [string] $label, [double] $limit) {
     $process.Refresh(); $before = $process.TotalProcessorTime; $clock = [Diagnostics.Stopwatch]::StartNew()
     Start-Sleep 20
@@ -109,10 +121,13 @@ try {
         $root = $uia::FromHandle($handle)
         foreach ($page in $set.pages) {
             Select-Page $root $page
-            Save-Window $handle "$($set.tag)-$([array]::IndexOf($set.pages, $page))"
+            $name = "$($set.tag)-$([array]::IndexOf($set.pages, $page))"
+            Save-Window $handle $name
+            if (Move-ToEnd $root) { Save-Window $handle "$name-end" }
         }
         if ($set.pages) { Select-Page $root $set.pages[0]; Start-Sleep 1 }
         (Find $root $set.test).GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+        Start-Sleep 1
         Save-Window $handle "$($set.tag)-transmitting"
         Stop-App $process
     }

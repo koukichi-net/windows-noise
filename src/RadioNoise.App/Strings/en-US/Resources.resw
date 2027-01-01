@@ -270,4 +270,7 @@
   <data name="Guide_ValorantDevice" xml:space="preserve"><value>In Settings &gt; Audio &gt; Voice Chat, set the input device to "CABLE Output". Leave the output device set to your headphones.</value></data>
   <data name="Guide_ValorantPtt" xml:space="preserve"><value>With push-to-talk in the game, transmission stops as soon as you release the key and the end tone is not sent. Keep holding the key for about a second after you finish talking, and set Keying to VOX and VOX hold time to 300 ms in this app.</value></data>
   <data name="Guide_ValorantManners" xml:space="preserve"><value>Loud noise or end tones can annoy other players and may get you reported. Keep the volume modest.</value></data>
+  <data name="Common_On" xml:space="preserve"><value>On</value></data>
+  <data name="Common_Off" xml:space="preserve"><value>Off</value></data>
+  <data name="Devices_Choose" xml:space="preserve"><value>Choose a device</value></data>
 </root>

@@ -112,15 +112,17 @@ public static class SettingsSerializer
     private static T? Load<T>(string json, T defaults, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T> type)
         where T : class
     {
-        JsonObject? source;
         try
         {
-            source = JsonNode.Parse(json) as JsonObject;
-            if (source is null)
+            if (JsonNode.Parse(json) is not JsonObject source)
                 return null;
+            // 生成コードは、JSON にない init プロパティを初期値でなく 0 や null にする。
+            // そのため、既定値の JSON に読んだ項目を重ねてから変換する。
+            var merged = (JsonObject)JsonSerializer.SerializeToNode(defaults, type)!;
+            Merge(merged, source, () => true);
             try
             {
-                return JsonSerializer.Deserialize(json, type);
+                return merged.Deserialize(type);
             }
             catch (JsonException)
             {
