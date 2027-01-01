@@ -44,14 +44,14 @@ public sealed partial class HomePage : Page
 
     protected override void OnNavigatedTo(NavigationEventArgs e) => _window = (MainWindow)e.Parameter;
 
-    // x:Bind から使う変換
-    private static bool Not(bool value) => !value;
-    private static bool? Checked(bool value) => value;
-    private static bool HasText(string text) => text.Length > 0;
-    private static string EngineButtonLabel(bool started) => Loc.Get(started ? "Engine_StopButton" : "Engine_StartButton");
-    private static string ErrorActionLabel(EngineError error) =>
+    // x:Bind から使う変換。生成コードがインスタンス経由で呼ぶので static にしない。
+    private bool Not(bool value) => !value;
+    private bool? Checked(bool value) => value;
+    private bool HasText(string text) => text.Length > 0;
+    private string EngineButtonLabel(bool started) => Loc.Get(started ? "Engine_StopButton" : "Engine_StartButton");
+    private string ErrorActionLabel(EngineError error) =>
         Loc.Get(error == EngineError.MicrophoneDenied ? "Error_OpenPrivacy" : "Error_OpenDevices");
-    private static Visibility ErrorActionVisibility(EngineError error) =>
+    private Visibility ErrorActionVisibility(EngineError error) =>
         error == EngineError.None ? Visibility.Collapsed : Visibility.Visible;
 
     private void Refresh()
