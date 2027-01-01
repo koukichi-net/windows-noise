@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dsp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet test tests/RadioNoise.Dsp.Tests -c Release
+      - run: dotnet run --project src/RadioNoise.Cli -c Release -- bench --seconds 20
+
+  app:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet test tests/RadioNoise.Dsp.Tests -c Release
+      - run: dotnet test tests/RadioNoise.Audio.Tests -c Release
+
+  cable:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: ./tools/install-vb-cable.ps1
+      - run: dotnet test tests/RadioNoise.Audio.Tests -c Release --logger "console;verbosity=detailed"
+        env:
+          RADIONOISE_REQUIRE_CABLE: 1
