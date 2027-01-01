@@ -35,6 +35,13 @@ jobs:
         with:
           name: WindowsNoise-win-x64
           path: publish/
+      - run: ./tools/check-start.ps1 -App publish/WindowsNoise/WindowsNoise.exe
+      - run: ./tools/build-installer.ps1 -Source publish/WindowsNoise -OutDir publish-installer
+      - run: ./tools/check-installer.ps1 -Setup publish-installer/WindowsNoise-Setup.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WindowsNoise-Setup
+          path: publish-installer/
 
   cable:
     runs-on: windows-latest
