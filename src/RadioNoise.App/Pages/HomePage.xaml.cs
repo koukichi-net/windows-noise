@@ -2,6 +2,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
 using Microsoft.Windows.Storage.Pickers;
+using RadioNoise.App.Controls;
 using RadioNoise.App.Services;
 using RadioNoise.Audio;
 using RadioNoise.Dsp;
