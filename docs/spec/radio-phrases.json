@@ -4,27 +4,19 @@
  "voices": [
   {
    "id": 0,
-   "speed": 1.15,
-   "halfTone": 0.0,
-   "alpha": 0.55
+   "model": "jvnv-M1-jp"
   },
   {
    "id": 1,
-   "speed": 1.25,
-   "halfTone": -2.0,
-   "alpha": 0.58
+   "model": "jvnv-F1-jp"
   },
   {
    "id": 2,
-   "speed": 1.05,
-   "halfTone": 1.5,
-   "alpha": 0.52
+   "model": "jvnv-M2-jp"
   },
   {
    "id": 3,
-   "speed": 1.2,
-   "halfTone": -3.5,
-   "alpha": 0.6
+   "model": "jvnv-F2-jp"
   }
  ],
  "phrases": [
@@ -33,7 +25,9 @@
    "category": "general",
    "text": "こちら本部、移動1、応答願います、どうぞ",
    "reading": "こちら本部、移動1、応答願います、どうぞ",
-   "voice": 0
+   "voice": 0,
+   "seed": 3,
+   "length": 1.15
   },
   {
    "id": "g02",
@@ -166,7 +160,9 @@
    "category": "general",
    "text": "作業完了しました、どうぞ",
    "reading": "作業完了しました、どうぞ",
-   "voice": 3
+   "voice": 3,
+   "seed": 7,
+   "length": 1.15
   },
   {
    "id": "g21",
@@ -208,7 +204,8 @@
    "category": "amateur",
    "text": "CQ、CQ、CQ、こちらは移動局です、応答願います、どうぞ",
    "reading": "CQ、CQ、CQ、こちらは移動局です、応答願います、どうぞ",
-   "voice": 0
+   "voice": 0,
+   "length": 0.85
   },
   {
    "id": "a02",
@@ -334,14 +331,18 @@
    "category": "military",
    "text": "感明送れ",
    "reading": "かんめい送れ",
-   "voice": 0
+   "voice": 0,
+   "seed": 3,
+   "length": 1.15
   },
   {
    "id": "m02",
    "category": "military",
    "text": "感明よし、送れ",
    "reading": "かんめいよし、送れ",
-   "voice": 1
+   "voice": 1,
+   "seed": 3,
+   "length": 1.15
   },
   {
    "id": "m03",
@@ -397,7 +398,9 @@
    "category": "military",
    "text": "待機せよ、送れ",
    "reading": "待機せよ、送れ",
-   "voice": 1
+   "voice": 1,
+   "seed": 2,
+   "length": 1.15
   },
   {
    "id": "m11",
@@ -418,21 +421,26 @@
    "category": "aviation",
    "text": "ラジャー",
    "reading": "ラジャー",
-   "voice": 0
+   "voice": 0,
+   "length": 1.3
   },
   {
    "id": "v02",
    "category": "aviation",
    "text": "スタンバイ",
    "reading": "スタンバイ",
-   "voice": 1
+   "voice": 1,
+   "seed": 2,
+   "length": 1.15
   },
   {
    "id": "v03",
    "category": "aviation",
    "text": "セイ アゲイン",
    "reading": "セイアゲイン",
-   "voice": 2
+   "voice": 2,
+   "seed": 2,
+   "length": 1.15
   },
   {
    "id": "v04",
@@ -453,7 +461,9 @@
    "category": "aviation",
    "text": "ウィルコ",
    "reading": "ウィルコ",
-   "voice": 1
+   "voice": 1,
+   "seed": 2,
+   "length": 1.15
   },
   {
    "id": "v07",
@@ -467,21 +477,27 @@
    "category": "aviation",
    "text": "アファーム",
    "reading": "アファーム",
-   "voice": 3
+   "voice": 3,
+   "seed": 9,
+   "length": 1.15
   },
   {
    "id": "v09",
    "category": "aviation",
    "text": "ゴー アヘッド",
    "reading": "ゴーアヘッド",
-   "voice": 0
+   "voice": 0,
+   "seed": 8,
+   "length": 1.15
   },
   {
    "id": "v10",
    "category": "aviation",
    "text": "クリアード フォー テイクオフ",
    "reading": "クリアードフォーテイクオフ",
-   "voice": 1
+   "voice": 1,
+   "seed": 3,
+   "length": 1.15
   },
   {
    "id": "v11",
@@ -509,14 +525,18 @@
    "category": "aviation",
    "text": "アネイブル",
    "reading": "アネイブル",
-   "voice": 1
+   "voice": 1,
+   "seed": 2,
+   "length": 1.15
   },
   {
    "id": "v15",
    "category": "aviation",
    "text": "ホールド ショート",
    "reading": "ホールドショート",
-   "voice": 2
+   "voice": 2,
+   "seed": 2,
+   "length": 1.15
   }
  ]
 }
