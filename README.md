@@ -56,11 +56,11 @@ dotnet run --project src/RadioNoise.Cli -c Release -- bench
 | `src/RadioNoise.App` | WinUI 3 の画面 |
 | `src/RadioNoise.Cli` | WAV ファイルの処理と負荷の計測 |
 
-他局の声の文は [docs/spec/radio-phrases.json](docs/spec/radio-phrases.json) にあります。変えたら `tools/generate-phrases.sh`(Ubuntu と Open JTalk が必要)で音声を作り直します。
+他局の声の文は [docs/spec/radio-phrases.json](docs/spec/radio-phrases.json) にあります。変えたら `tools/generate-phrases.sh`(準備はファイルの先頭を参照)で音声を作り直します。
 
 ## 他局の声のライセンス
 
-`assets/phrases` の音声は、[Open JTalk](https://open-jtalk.sourceforge.net)(修正 BSD ライセンス)と音声データ「HTS Voice NIT ATR503 M001」で合成し、音量などを調整したものです。音声データの著作者は名古屋工業大学と東京工業大学で、ライセンスは [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) です。詳しくは [LICENSE.txt](assets/phrases/LICENSE.txt) を見てください。
+`assets/phrases` の音声は、[Style-Bert-VITS2](https://github.com/litagin02/Style-Bert-VITS2) と [Style-Bert-VITS2 JVNV コーパスモデル](https://huggingface.co/litagin/style_bert_vits2_jvnv)(litagin)で合成し、音量などを調整したものです。モデルの学習には [JVNV コーパス](https://sites.google.com/site/shinnosuketakamichi/research-topics/jvnv_corpus)(Detai Xin ほか)が使われています。音声のライセンスは、モデルと同じ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ja) です。詳しくは [LICENSE.txt](assets/phrases/LICENSE.txt) を見てください。
 
 ## 文書
 

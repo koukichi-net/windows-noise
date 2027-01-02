@@ -1,15 +1,19 @@
-このフォルダーの音声(*.wav)は、docs/spec/radio-phrases.json の文を、Open JTalk と
-次の音声データで読み上げ、無音の切り詰め、標本化周波数の変換、音量の調整をしたものです。
+このフォルダーの音声(*.wav)は、docs/spec/radio-phrases.json の文を、Style-Bert-VITS2 と
+次の音声モデルで読み上げ、無音の切り詰め、標本化周波数の変換、音量の調整をしたものです。
 
-  HTS Voice "NIT ATR503 M001" (hts-voice-nitech-jp-atr503-m001 1.05)
-  Copyright (c) 2003-2012  Nagoya Institute of Technology, Department of Computer Science
-                2003-2008  Tokyo Institute of Technology, Interdisciplinary Graduate School of
-                           Science and Engineering
-  Creative Commons Attribution 3.0 (CC BY 3.0)
-  https://creativecommons.org/licenses/by/3.0/
+  Style-Bert-VITS2 JVNV コーパスモデル(jvnv-M1-jp、jvnv-F1-jp、jvnv-M2-jp、jvnv-F2-jp)、litagin
+  https://huggingface.co/litagin/style_bert_vits2_jvnv
+  学習に使われた音声: JVNV コーパス(Detai Xin ほか)
+  https://sites.google.com/site/shinnosuketakamichi/research-topics/jvnv_corpus
 
-音声合成エンジン Open JTalk (https://open-jtalk.sourceforge.net) は修正 BSD ライセンスです。
-このリポジトリとアプリには、Open JTalk の本体も音声データの本体も含まれていません。
+モデルとコーパスのライセンスに合わせ、このフォルダーの音声も次のライセンスで提供します。
 
-The recordings in this folder were generated with Open JTalk and the HTS voice above, then
-trimmed, resampled and level-adjusted. The voice is licensed under CC BY 3.0.
+  クリエイティブ・コモンズ 表示 - 継承 4.0 国際 (CC BY-SA 4.0)
+  https://creativecommons.org/licenses/by-sa/4.0/deed.ja
+
+著作者を示し、変更した場合はその旨を書き、同じライセンスで公開すれば、複製や改変ができます。
+このリポジトリとアプリには、Style-Bert-VITS2 の本体も音声モデルも含まれていません。
+
+The recordings in this folder were generated with Style-Bert-VITS2 and the JVNV voice models by
+litagin, which were trained on the JVNV corpus (Detai Xin et al.), then trimmed, resampled and
+level-adjusted. Like the models, they are licensed under CC BY-SA 4.0.

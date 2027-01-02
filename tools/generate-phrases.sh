@@ -1,80 +1,78 @@
 #!/usr/bin/env bash
-# フレーズ集(docs/spec/radio-phrases.json)を読み上げて assets/phrases/*.wav を作る(仕様 5.12 節)。
-# Ubuntu での準備:
-#   apt-get install open-jtalk open-jtalk-mecab-naist-jdic hts-voice-nitech-jp-atr503-m001 python3-scipy
+# フレーズ集(docs/spec/radio-phrases.json)を Style-Bert-VITS2 で読み上げて assets/phrases/*.wav を作る(仕様 5.12 節)。
+#
+#   tools/generate-phrases.sh            全部作り直す
+#   tools/generate-phrases.sh g01 v03    指定したフレーズだけ作り直す
+#
+# Python 3.11 の環境に、次のパッケージを入れておく。PYTHON でその環境の python を指定できる。
+#   pip install style-bert-vits2==2.5.0 'torch<2.5' 'transformers<4.50' 'numpy<2' 'setuptools<80' scipy
+# 初回は、音声モデル(約 1 GB)と日本語 BERT(約 1.3 GB)を Hugging Face から取得する。メモリは 4 GB ほど使う。
+#
+# 読みが崩れたフレーズは、JSON の seed(既定 1)と length(既定 1.0。大きいほどゆっくり)を変えて作り直す。
 set -euo pipefail
 cd "$(dirname "$0")/.."
-python3 - <<'PY'
-import json, os, subprocess, tempfile
+"${PYTHON:-python3}" - "$@" <<'PY'
+import json, os, sys
+from pathlib import Path
+# 文の長さごとに計算の準備を貯め込んでメモリを使い切るので、貯める数を絞る。
+os.environ.setdefault('LRU_CACHE_CAPACITY', '1')
+os.environ.setdefault('ONEDNN_PRIMITIVE_CACHE_CAPACITY', '1')
 import numpy as np
+import torch
+from huggingface_hub import hf_hub_download, list_repo_files
 from scipy.io import wavfile
 from scipy.signal import resample_poly
+from style_bert_vits2.constants import Languages
+from style_bert_vits2.nlp import bert_models
+from style_bert_vits2.tts_model import TTSModel
 
-DICTIONARY = '/var/lib/mecab/dic/open-jtalk/naist-jdic'
-VOICE = '/usr/share/hts-voice/nitech-jp-atr503-m001/nitech_jp_atr503_m001.htsvoice'
-OUTPUT = 'assets/phrases'
+MODELS = 'litagin/style_bert_vits2_jvnv'
+REVISION = '205830ca1d49e666ddfbf2a755f0108e9cade4dd'
+BERT = 'ku-nlp/deberta-v2-large-japanese-char-wwm'
+OUTPUT = Path('assets/phrases')
 RATE = 16000
-SHORTEST = 0.65
 
-collection = json.load(open('docs/spec/radio-phrases.json', encoding='utf-8'))
-voices = {v['id']: v for v in collection['voices']}
-os.makedirs(OUTPUT, exist_ok=True)
-for name in os.listdir(OUTPUT):
-    if name.endswith('.wav'):
-        os.remove(os.path.join(OUTPUT, name))
+torch.set_num_threads(1)  # スレッド数で結果が変わらないようにする
+collection = json.loads(Path('docs/spec/radio-phrases.json').read_text(encoding='utf-8'))
+phrases = [p for p in collection['phrases'] if not sys.argv[1:] or p['id'] in sys.argv[1:]]
+ids = {p['id'] for p in collection['phrases']}
+for path in OUTPUT.glob('*.wav'):
+    if path.stem not in ids:
+        path.unlink()
 
+bert_models.load_model(Languages.JP, BERT)
+bert_models.load_tokenizer(Languages.JP, BERT)
 
-def stretch(x, factor):
-    """声の高さを変えずに、長さを factor 倍にする(WSOLA)。"""
-    size, hop, search = 480, 240, 120
-    window = np.hanning(size + 1)[:size]
-    padded = np.concatenate([np.zeros(search), x, np.zeros(size + hop + search)])
-    length = int(x.size * factor)
-    out = np.zeros(length + size)
-    previous = None
-    for start in range(0, length, hop):
-        center = search + int(start / factor)
-        position = center
-        if previous is not None:
-            wanted = padded[previous + hop:previous + hop + size]
-            scores = [np.dot(wanted, padded[p:p + size]) for p in range(center - search, center + search + 1)]
-            position = center - search + int(np.argmax(scores))
-        out[start:start + size] += window * padded[position:position + size]
-        previous = min(position, padded.size - size - hop)
-    return out[:length]
+for voice in collection['voices']:
+    mine = [p for p in phrases if p['voice'] == voice['id']]
+    if not mine:
+        continue
+    files = {}
+    for name in ('config.json', 'style_vectors.npy', '.safetensors'):
+        repo_file = next(f for f in list_repo_files(MODELS, revision=REVISION)
+                         if f.startswith(voice['model'] + '/') and f.endswith(name))
+        files[name] = Path(hf_hub_download(MODELS, repo_file, revision=REVISION))
+    model = TTSModel(model_path=files['.safetensors'], config_path=files['config.json'],
+                     style_vec_path=files['style_vectors.npy'], device='cpu')
+    for phrase in mine:
+        seed = phrase.get('seed', 1)
+        torch.manual_seed(seed)
+        np.random.seed(seed)
+        rate, x = model.infer(phrase['reading'], language=Languages.JP, style='Neutral', line_split=False,
+                              sdp_ratio=0.2, noise=0.5, noise_w=0.6, length=phrase.get('length', 1.0))
+        divisor = np.gcd(rate, RATE)
+        x = resample_poly(x / 32768.0, RATE // divisor, rate // divisor)
 
-
-total = 0
-with tempfile.TemporaryDirectory() as work:
-    raw = os.path.join(work, 'raw.wav')
-
-    def speak(text, voice, speed):
-        subprocess.run(
-            ['open_jtalk', '-x', DICTIONARY, '-m', VOICE, '-ow', raw, '-s', '48000', '-p', '240',
-             '-r', str(speed), '-fm', str(voice['halfTone']), '-a', str(voice['alpha'])],
-            input=text.encode(), check=True)
-        rate, x = wavfile.read(raw)
-        x = resample_poly(x / 32768.0, RATE, rate)
         # 前後の無音を 20 ms だけ残して切る。
         envelope = np.sqrt(np.convolve(x * x, np.ones(160) / 160, 'same'))
         loud = np.nonzero(envelope > envelope.max() * 0.01)[0]
         margin = RATE // 50
-        return x[max(0, loud[0] - margin):loud[-1] + margin]
-
-    for phrase in collection['phrases']:
-        voice = voices[phrase['voice']]
-        x = speak(phrase['reading'], voice, voice['speed'])
-        if x.size < SHORTEST * RATE:
-            # 「ラジャー」のような短い言葉は話速の指定が効かないので、合成した後に伸ばす。
-            x = stretch(x, SHORTEST * RATE / x.size)
+        x = x[max(0, loud[0] - margin):loud[-1] + margin]
         edge = np.linspace(0, 1, RATE // 200)
         x[:edge.size] *= edge
         x[-edge.size:] *= edge[::-1]
 
         x *= 0.1 / np.sqrt(np.mean(x * x))
-        wavfile.write(f"{OUTPUT}/{phrase['id']}.wav", RATE, np.round(np.clip(x, -1, 1) * 32767).astype(np.int16))
-        seconds = x.size / RATE
-        total += seconds
-        print(f"{phrase['id']} {seconds:4.2f} s  peak {np.abs(x).max():.2f}  {phrase['text']}")
-print(f'{len(collection["phrases"])} phrases, {total:.0f} s')
+        wavfile.write(OUTPUT / f"{phrase['id']}.wav", RATE, np.round(np.clip(x, -1, 1) * 32767).astype(np.int16))
+        print(f"{phrase['id']} {x.size / RATE:4.2f} s  peak {np.abs(x).max():.2f}  {phrase['text']}", flush=True)
 PY

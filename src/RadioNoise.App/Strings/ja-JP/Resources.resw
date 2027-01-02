@@ -283,5 +283,5 @@
   <data name="P_PhraseAmateur" xml:space="preserve"><value>アマチュア無線のフレーズ</value></data>
   <data name="P_PhraseMilitary" xml:space="preserve"><value>軍用無線風のフレーズ</value></data>
   <data name="P_PhraseAviation" xml:space="preserve"><value>航空無線のフレーズ</value></data>
-  <data name="Settings_Voice" xml:space="preserve"><value>他局の声は、Open JTalk(修正 BSD ライセンス)と音声データ「HTS Voice NIT ATR503 M001」で合成し、音量などを調整したものです。音声データの著作者: 名古屋工業大学、東京工業大学。ライセンス: CC BY 3.0</value></data>
+  <data name="Settings_Voice" xml:space="preserve"><value>他局の声は、Style-Bert-VITS2 と「Style-Bert-VITS2 JVNV コーパスモデル」(litagin)で合成し、音量などを調整したものです。モデルの学習に使われた音声: JVNV コーパス(Detai Xin ほか)。音声のライセンス: CC BY-SA 4.0</value></data>
 </root>

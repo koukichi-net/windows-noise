@@ -270,6 +270,7 @@ public sealed class RadioProcessor
             DesiredToUndesiredDb: _current.DoublingDuDb + _eventRng.Range(-3, 3),
             OffsetHz: offset,
             IndependentFading: true,
+            DirectToScattered: 10, // 途切れると言葉が聞き取れないので、揺れを浅くする
             SuppressedCarrier: _current.Mode == RadioMode.Ssb), _spec, _current.DopplerHz, seconds);
     }
 

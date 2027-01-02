@@ -66,6 +66,29 @@ public class PhraseTests
     }
 
     [Fact]
+    public void BreakInDoesNotFadeOut()
+    {
+        // 割り込む局の強さの揺れは、平均から 10 dB 以内に収まる。
+        for (ulong seed = 1; seed <= 5; seed++)
+        {
+            var processor = WithBank(Base with { Mode = RadioMode.Am, DopplerHz = 5 }, ToneBank(1, 5), seed);
+            processor.SetDoublingPressed(true);
+            var doubling = processor.Channel.DoublingInterferer;
+            double lowest = double.MaxValue, sum = 0;
+            int count = 0;
+            Run(processor, Silence(4), after: n =>
+            {
+                if (n < 4800)
+                    return;
+                lowest = Math.Min(lowest, doubling.FadePower);
+                sum += doubling.FadePower;
+                count++;
+            });
+            Assert.True(lowest > sum / count / 10, $"{lowest:F3} / {sum / count:F3}");
+        }
+    }
+
+    [Fact]
     public void HoldingTheKeyRepeatsPhrases()
     {
         var processor = WithBank(Base with { Keying = KeyingMode.PttHold }, ToneBank(3, 0.6));

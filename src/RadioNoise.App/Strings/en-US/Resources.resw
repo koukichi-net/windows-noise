@@ -283,5 +283,5 @@
   <data name="P_PhraseAmateur" xml:space="preserve"><value>Amateur radio phrases</value></data>
   <data name="P_PhraseMilitary" xml:space="preserve"><value>Military-style phrases</value></data>
   <data name="P_PhraseAviation" xml:space="preserve"><value>Aviation phrases</value></data>
-  <data name="Settings_Voice" xml:space="preserve"><value>Other stations were synthesized with Open JTalk (modified BSD license) and the voice “HTS Voice NIT ATR503 M001”, then level-adjusted. Voice by Nagoya Institute of Technology and Tokyo Institute of Technology, licensed under CC BY 3.0.</value></data>
+  <data name="Settings_Voice" xml:space="preserve"><value>Other stations were synthesized with Style-Bert-VITS2 and the “Style-Bert-VITS2 JVNV” voice models by litagin, then level-adjusted. The models were trained on the JVNV corpus (Detai Xin et al.). The recordings are licensed under CC BY-SA 4.0.</value></data>
 </root>

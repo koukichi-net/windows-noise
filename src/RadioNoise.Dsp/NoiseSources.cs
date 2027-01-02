@@ -169,7 +169,8 @@ internal sealed class ImpulseNoise
 internal readonly record struct InterfererSettings(
     InterfererKind Kind, double DesiredToUndesiredDb, double OffsetHz, bool IndependentFading = false,
     bool Intermittent = false, double MeanOnSeconds = 0, double MeanOffSeconds = 0,
-    double SweepRangeHz = 0, double SweepRateHz = 0, bool SuppressedCarrier = false)
+    double SweepRangeHz = 0, double SweepRateHz = 0, bool SuppressedCarrier = false,
+    double DirectToScattered = 0)
 {
     public static InterfererSettings From(InterfererParameters p) => new(
         p.Kind, p.DesiredToUndesiredDb, p.OffsetHz, p.IndependentFading,
@@ -218,6 +219,8 @@ internal sealed class Interferer
 
     public double OffsetHz => _p.OffsetHz;
 
+    internal double FadePower => _fade.I * _fade.I + _fade.Q * _fade.Q;
+
     public void Apply(InterfererSettings p, bool enabled, ModeSpec spec, double dopplerHz, bool snap)
     {
         bool wasActive = Active;
@@ -251,7 +254,7 @@ internal sealed class Interferer
         _triggerRemaining = seconds * _fs;
         if (!Active && p.IndependentFading)
         {
-            var (i, q) = _rayleigh.Step(0, 0);
+            var (i, q) = Fade(p, 0);
             _fade.Snap(i, q);
         }
         Apply(p, true, spec, dopplerHz, snap: !Active);
@@ -268,6 +271,14 @@ internal sealed class Interferer
 
     public void Release() => _triggerRemaining = 0;
 
+    /// <summary>独立フェージングの利得。DirectToScattered が 0 ならレイリー、大きいほど揺れが浅い。</summary>
+    private (double I, double Q) Fade(InterfererSettings p, double dt)
+    {
+        var (i, q) = _rayleigh.Step(_doppler, dt);
+        double scattered = Math.Sqrt(1 / (1 + p.DirectToScattered));
+        return (Math.Sqrt(p.DirectToScattered) * scattered + i * scattered, q * scattered);
+    }
+
     private bool IsVoice => _p.Kind is InterfererKind.VoiceFm or InterfererKind.VoiceAm;
 
     /// <summary>フレーズと疑似音声のどちらを使うかを決める。フレーズの途中では変えない。</summary>
@@ -283,7 +294,7 @@ internal sealed class Interferer
             ChooseVoice();
         if (_p.IndependentFading)
         {
-            var (i, q) = _rayleigh.Step(_doppler, interval / _fs);
+            var (i, q) = Fade(_p, interval / _fs);
             _fade.SetTarget(i, q, interval);
         }
         else
