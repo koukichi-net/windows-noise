@@ -4,19 +4,35 @@
  "voices": [
   {
    "id": 0,
-   "model": "jvnv-M1-jp"
+   "model": "jvnv-M2-jp",
+   "style": "Sad",
+   "pitchHz": 115,
+   "intonation": 0.2,
+   "formant": 0.94
   },
   {
    "id": 1,
-   "model": "jvnv-F1-jp"
+   "model": "jvnv-M1-jp",
+   "style": "Sad",
+   "pitchHz": 105,
+   "intonation": 0.2,
+   "formant": 0.94
   },
   {
    "id": 2,
-   "model": "jvnv-M2-jp"
+   "model": "jvnv-M2-jp",
+   "style": "Sad",
+   "pitchHz": 128,
+   "intonation": 0.2,
+   "formant": 1.0
   },
   {
    "id": 3,
-   "model": "jvnv-F2-jp"
+   "model": "jvnv-M1-jp",
+   "style": "Sad",
+   "pitchHz": 120,
+   "intonation": 0.2,
+   "formant": 0.9
   }
  ],
  "phrases": [
@@ -25,9 +41,7 @@
    "category": "general",
    "text": "こちら本部、移動1、応答願います、どうぞ",
    "reading": "こちら本部、移動1、応答願います、どうぞ",
-   "voice": 0,
-   "seed": 3,
-   "length": 1.15
+   "voice": 0
   },
   {
    "id": "g02",
@@ -97,7 +111,9 @@
    "category": "general",
    "text": "しばらくお待ちください",
    "reading": "しばらくお待ちください",
-   "voice": 2
+   "voice": 2,
+   "seed": 2,
+   "length": 1.1
   },
   {
    "id": "g12",
@@ -132,7 +148,9 @@
    "category": "general",
    "text": "訂正します",
    "reading": "訂正します",
-   "voice": 3
+   "voice": 3,
+   "seed": 4,
+   "length": 1.3
   },
   {
    "id": "g17",
@@ -160,9 +178,7 @@
    "category": "general",
    "text": "作業完了しました、どうぞ",
    "reading": "作業完了しました、どうぞ",
-   "voice": 3,
-   "seed": 7,
-   "length": 1.15
+   "voice": 3
   },
   {
    "id": "g21",
@@ -204,8 +220,7 @@
    "category": "amateur",
    "text": "CQ、CQ、CQ、こちらは移動局です、応答願います、どうぞ",
    "reading": "CQ、CQ、CQ、こちらは移動局です、応答願います、どうぞ",
-   "voice": 0,
-   "length": 0.85
+   "voice": 0
   },
   {
    "id": "a02",
@@ -233,7 +248,9 @@
    "category": "amateur",
    "text": "QRZ、どちらかお呼びでしたか",
    "reading": "キューアールゼット、どちらかお呼びでしたか",
-   "voice": 0
+   "voice": 0,
+   "seed": 4,
+   "length": 1.3
   },
   {
    "id": "a06",
@@ -268,7 +285,9 @@
    "category": "amateur",
    "text": "マイクをお返しします、どうぞ",
    "reading": "マイクをお返しします、どうぞ",
-   "voice": 1
+   "voice": 1,
+   "seed": 2,
+   "length": 1.1
   },
   {
    "id": "a11",
@@ -331,9 +350,10 @@
    "category": "military",
    "text": "感明送れ",
    "reading": "かんめい送れ",
-   "voice": 0,
-   "seed": 3,
-   "length": 1.15
+   "voice": 1,
+   "seed": 2,
+   "length": 1.1,
+   "noise": 0.5
   },
   {
    "id": "m02",
@@ -342,7 +362,7 @@
    "reading": "かんめいよし、送れ",
    "voice": 1,
    "seed": 3,
-   "length": 1.15
+   "length": 1.1
   },
   {
    "id": "m03",
@@ -398,9 +418,7 @@
    "category": "military",
    "text": "待機せよ、送れ",
    "reading": "待機せよ、送れ",
-   "voice": 1,
-   "seed": 2,
-   "length": 1.15
+   "voice": 1
   },
   {
    "id": "m11",
@@ -421,8 +439,10 @@
    "category": "aviation",
    "text": "ラジャー",
    "reading": "ラジャー",
-   "voice": 0,
-   "length": 1.3
+   "voice": 1,
+   "seed": 1,
+   "length": 1.06,
+   "noise": 0.5
   },
   {
    "id": "v02",
@@ -431,16 +451,17 @@
    "reading": "スタンバイ",
    "voice": 1,
    "seed": 2,
-   "length": 1.15
+   "length": 1.1
   },
   {
    "id": "v03",
    "category": "aviation",
    "text": "セイ アゲイン",
    "reading": "セイアゲイン",
-   "voice": 2,
-   "seed": 2,
-   "length": 1.15
+   "voice": 3,
+   "seed": 1,
+   "length": 1.0,
+   "noise": 0.5
   },
   {
    "id": "v04",
@@ -462,33 +483,37 @@
    "text": "ウィルコ",
    "reading": "ウィルコ",
    "voice": 1,
-   "seed": 2,
-   "length": 1.15
+   "seed": 4,
+   "length": 1.3
   },
   {
    "id": "v07",
    "category": "aviation",
    "text": "ネガティブ",
    "reading": "ネガティブ",
-   "voice": 2
+   "voice": 2,
+   "seed": 4,
+   "length": 1.3
   },
   {
    "id": "v08",
    "category": "aviation",
    "text": "アファーム",
    "reading": "アファーム",
-   "voice": 3,
-   "seed": 9,
-   "length": 1.15
+   "voice": 0,
+   "seed": 4,
+   "length": 1.3,
+   "noise": 0.5
   },
   {
    "id": "v09",
    "category": "aviation",
    "text": "ゴー アヘッド",
    "reading": "ゴーアヘッド",
-   "voice": 0,
-   "seed": 8,
-   "length": 1.15
+   "voice": 1,
+   "seed": 2,
+   "length": 1.1,
+   "noise": 0.5
   },
   {
    "id": "v10",
@@ -496,15 +521,18 @@
    "text": "クリアード フォー テイクオフ",
    "reading": "クリアードフォーテイクオフ",
    "voice": 1,
-   "seed": 3,
-   "length": 1.15
+   "seed": 2,
+   "length": 1.1,
+   "style": "Neutral"
   },
   {
    "id": "v11",
    "category": "aviation",
    "text": "クリアード トゥー ランド",
    "reading": "クリアードトゥーランド",
-   "voice": 2
+   "voice": 2,
+   "seed": 2,
+   "length": 1.1
   },
   {
    "id": "v12",
@@ -525,9 +553,7 @@
    "category": "aviation",
    "text": "アネイブル",
    "reading": "アネイブル",
-   "voice": 1,
-   "seed": 2,
-   "length": 1.15
+   "voice": 1
   },
   {
    "id": "v15",
@@ -536,7 +562,7 @@
    "reading": "ホールドショート",
    "voice": 2,
    "seed": 2,
-   "length": 1.15
+   "length": 1.1
   }
  ]
 }

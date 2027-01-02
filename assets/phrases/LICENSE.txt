@@ -1,7 +1,7 @@
 このフォルダーの音声(*.wav)は、docs/spec/radio-phrases.json の文を、Style-Bert-VITS2 と
-次の音声モデルで読み上げ、無音の切り詰め、標本化周波数の変換、音量の調整をしたものです。
+次の音声モデルで読み上げ、声の高さと抑揚、音質、音量、長さなどを調整したものです。
 
-  Style-Bert-VITS2 JVNV コーパスモデル(jvnv-M1-jp、jvnv-F1-jp、jvnv-M2-jp、jvnv-F2-jp)、litagin
+  Style-Bert-VITS2 JVNV コーパスモデル(jvnv-M1-jp、jvnv-M2-jp)、litagin
   https://huggingface.co/litagin/style_bert_vits2_jvnv
   学習に使われた音声: JVNV コーパス(Detai Xin ほか)
   https://sites.google.com/site/shinnosuketakamichi/research-topics/jvnv_corpus
