@@ -1,0 +1,19 @@
+このフォルダーの音声(*.wav)は、docs/spec/radio-phrases.json の文を、Style-Bert-VITS2 と
+次の音声モデルで読み上げ、声の高さと抑揚、音質、音量、長さなどを調整したものです。
+
+  Style-Bert-VITS2 JVNV コーパスモデル(jvnv-M1-jp、jvnv-M2-jp)、litagin
+  https://huggingface.co/litagin/style_bert_vits2_jvnv
+  学習に使われた音声: JVNV コーパス(Detai Xin ほか)
+  https://sites.google.com/site/shinnosuketakamichi/research-topics/jvnv_corpus
+
+モデルとコーパスのライセンスに合わせ、このフォルダーの音声も次のライセンスで提供します。
+
+  クリエイティブ・コモンズ 表示 - 継承 4.0 国際 (CC BY-SA 4.0)
+  https://creativecommons.org/licenses/by-sa/4.0/deed.ja
+
+著作者を示し、変更した場合はその旨を書き、同じライセンスで公開すれば、複製や改変ができます。
+このリポジトリとアプリには、Style-Bert-VITS2 の本体も音声モデルも含まれていません。
+
+The recordings in this folder were generated with Style-Bert-VITS2 and the JVNV voice models by
+litagin, which were trained on the JVNV corpus (Detai Xin et al.), then trimmed, resampled and
+level-adjusted. Like the models, they are licensed under CC BY-SA 4.0.

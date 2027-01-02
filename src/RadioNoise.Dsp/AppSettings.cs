@@ -22,7 +22,7 @@ public sealed record KeyBinding
 /// <summary>保存する設定(仕様 6.1 節)。</summary>
 public sealed record AppSettings
 {
-    public const int CurrentSchema = 1;
+    public const int CurrentSchema = 2;
 
     [JsonPropertyOrder(-1)]
     public int SchemaVersion { get; init; } = CurrentSchema;
@@ -86,6 +86,9 @@ public static class SettingsSerializer
         if (s is null)
             return null;
         var d = new AppSettings();
+        // 版 1 の設定には、フレーズの分類がない。使っているプリセットの分類を入れる。
+        if (s.SchemaVersion < 2 && s.Parameters is not null && Preset.BuiltIn.FirstOrDefault(p => p.Id == s.Preset) is { } preset)
+            s = s with { Parameters = s.Parameters with { PresetPhrases = preset.Parameters.PresetPhrases } };
         return s with
         {
             SchemaVersion = AppSettings.CurrentSchema,

@@ -47,6 +47,7 @@ public class RobustnessTests
         foreach (var mode in Enum.GetValues<RadioMode>())
         {
             var processor = Create(Everything with { Mode = mode });
+            processor.SetPhraseBank(PhraseTests.ToneBank(5, 0.1));
             var voice = Voice(1);
             var output = new float[480];
             void Process(int count)

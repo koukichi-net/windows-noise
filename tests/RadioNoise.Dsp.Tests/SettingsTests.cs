@@ -14,7 +14,7 @@ public class SettingsTests
             p = t.Set(p, !t.Get(p));
         foreach (var c in ParameterCatalog.Choices)
             p = c.Set(p, c.Options.Count - 1 - (c.Get(p) == c.Options.Count - 1 ? 1 : 0));
-        return p;
+        return p with { PresetPhrases = PhraseCategories.Amateur | PhraseCategories.Aviation };
     }
 
     [Fact]

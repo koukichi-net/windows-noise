@@ -79,6 +79,11 @@ public static class ParameterCatalog
         new("Alternator", p => p.Alternator, (p, v) => p with { Alternator = v }),
         new("KeyClick", p => p.KeyClick, (p, v) => p with { KeyClick = v }),
         new("InterferenceEnabled", p => p.InterferenceEnabled, (p, v) => p with { InterferenceEnabled = v }),
+        new("PhrasesFollowPreset", p => p.PhrasesFollowPreset, (p, v) => p with { PhrasesFollowPreset = v }),
+        new("PhraseGeneral", p => p.PhraseGeneral, (p, v) => p with { PhraseGeneral = v }),
+        new("PhraseAmateur", p => p.PhraseAmateur, (p, v) => p with { PhraseAmateur = v }),
+        new("PhraseMilitary", p => p.PhraseMilitary, (p, v) => p with { PhraseMilitary = v }),
+        new("PhraseAviation", p => p.PhraseAviation, (p, v) => p with { PhraseAviation = v }),
         new("ScenarioRepeat", p => p.ScenarioRepeat, (p, v) => p with { ScenarioRepeat = v }),
         new("ScenarioClockAlways", p => p.ScenarioClockAlways, (p, v) => p with { ScenarioClockAlways = v }),
         new("EventDropout", p => p.EventDropout, (p, v) => p with { EventDropout = v }),
@@ -106,6 +111,7 @@ public static class ParameterCatalog
         new("EndTone", Enum.GetNames<EndTone>(), p => (int)p.EndTone, (p, v) => p with { EndTone = (EndTone)v }),
         new("SquelchTail", Enum.GetNames<SquelchTail>(), p => (int)p.SquelchTail, (p, v) => p with { SquelchTail = (SquelchTail)v }),
         new("EventFrequency", Enum.GetNames<EventFrequency>(), p => (int)p.EventFrequency, (p, v) => p with { EventFrequency = (EventFrequency)v }),
+        new("OtherVoices", Enum.GetNames<OtherVoices>(), p => (int)p.OtherVoices, (p, v) => p with { OtherVoices = (OtherVoices)v }),
         new("Interferer1.Kind", Enum.GetNames<InterfererKind>(), p => (int)p.Interferer1.Kind,
             (p, v) => p with { Interferer1 = p.Interferer1 with { Kind = (InterfererKind)v } }),
         new("Interferer2.Kind", Enum.GetNames<InterfererKind>(), p => (int)p.Interferer2.Kind,
@@ -139,6 +145,8 @@ public static class ParameterCatalog
     {
         if (p.Interferer1 is null) p = p with { Interferer1 = new() };
         if (p.Interferer2 is null) p = p with { Interferer2 = new() };
+        if (p.PresetPhrases == PhraseCategories.None || (p.PresetPhrases & ~PhraseCategories.All) != 0)
+            p = p with { PresetPhrases = RadioParameters.Default.PresetPhrases };
         foreach (var n in Numeric)
         {
             double v = n.Get(p);

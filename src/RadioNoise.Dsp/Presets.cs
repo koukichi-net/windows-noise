@@ -45,32 +45,38 @@ public sealed record Preset(string Id, string NameJa, string NameEn, RadioParame
                 Kind = InterfererKind.Carrier, DesiredToUndesiredDb = 14, OffsetHz = 1200,
                 Intermittent = true, MeanOnSeconds = 1.2, MeanOffSeconds = 12,
             },
+            PresetPhrases = PhraseCategories.Aviation,
         }),
         new("cb", "市民バンド(CB)", "Citizens band (CB)", new()
         {
             Mode = RadioMode.Am, Signal = 45, DopplerHz = 7.5, LineOfSight = 60,
             PowerLineDb = 13, StaticRate = 0.2, StaticDb = 14, SquelchDepth = 35, EndTone = EndTone.Beep,
             ModulationDepthDb = 6,
+            PresetPhrases = PhraseCategories.General | PhraseCategories.Amateur,
         }),
         new("shortwave", "短波(遠距離)", "Shortwave (long distance)", new()
         {
             Mode = RadioMode.Ssb, Signal = 50, QsbDepthDb = 15, MultipathLevel = 0.6,
             StaticRate = 0.5, StaticDb = 16, TuningOffsetHz = 40, SquelchOpen = true,
+            PresetPhrases = PhraseCategories.Amateur,
         }),
         new("thunder", "短波(雷雨)", "Shortwave (thunderstorm)", new()
         {
             Mode = RadioMode.Ssb, Signal = 40, QsbDepthDb = 20, MultipathLevel = 0.5,
             StaticRate = 2, StaticDb = 24, TuningOffsetHz = -30, SquelchOpen = true,
+            PresetPhrases = PhraseCategories.Amateur,
         }),
         new("space", "宇宙通信風", "Space link", new()
         {
             Mode = RadioMode.FmWide, Signal = 75, EndTone = EndTone.Quindar, StartTone = StartTone.Quindar,
             SquelchTail = SquelchTail.None,
+            PresetPhrases = PhraseCategories.Aviation,
         }),
         new("military", "軍用無線風", "Military style", new()
         {
             Mode = RadioMode.FmWide, Signal = 55, DopplerHz = 12.5, LineOfSight = 55, ModulationDepthDb = 8,
             SpeakerDriveDb = 9, StartTone = StartTone.DataBurst, SquelchTail = SquelchTail.Long,
+            PresetPhrases = PhraseCategories.Military,
         }),
     ];
 
@@ -104,5 +110,11 @@ public sealed record Preset(string Id, string NameJa, string NameEn, RadioParame
         TimeoutWarning = current.TimeoutWarning,
         TimeoutPenaltySeconds = current.TimeoutPenaltySeconds,
         DoublingDuDb = current.DoublingDuDb,
+        OtherVoices = current.OtherVoices,
+        PhrasesFollowPreset = current.PhrasesFollowPreset,
+        PhraseGeneral = current.PhraseGeneral,
+        PhraseAmateur = current.PhraseAmateur,
+        PhraseMilitary = current.PhraseMilitary,
+        PhraseAviation = current.PhraseAviation,
     };
 }

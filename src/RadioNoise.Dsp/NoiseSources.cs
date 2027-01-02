@@ -169,7 +169,8 @@ internal sealed class ImpulseNoise
 internal readonly record struct InterfererSettings(
     InterfererKind Kind, double DesiredToUndesiredDb, double OffsetHz, bool IndependentFading = false,
     bool Intermittent = false, double MeanOnSeconds = 0, double MeanOffSeconds = 0,
-    double SweepRangeHz = 0, double SweepRateHz = 0)
+    double SweepRangeHz = 0, double SweepRateHz = 0, bool SuppressedCarrier = false,
+    double DirectToScattered = 0)
 {
     public static InterfererSettings From(InterfererParameters p) => new(
         p.Kind, p.DesiredToUndesiredDb, p.OffsetHz, p.IndependentFading,
@@ -179,16 +180,21 @@ internal readonly record struct InterfererSettings(
 /// <summary>混信波 1 つ(仕様 5.6 節)。</summary>
 internal sealed class Interferer
 {
+    /// <summary>片側の側波帯の実効値を 1 にする利得。声の実効値はおよそ 0.22。</summary>
+    private const double SidebandGain = 6.4;
+
     private readonly double _fs;
     private readonly Rng _rng;
     private readonly PseudoVoice _voice;
+    private readonly PhraseSource _source;
+    private readonly PhraseVoice _phrase;
     private readonly RayleighProcess _rayleigh;
     private InterfererSettings _p;
     private InterpolatedGain _fade;
     private Smoothed _level, _offset;
     private double _phase, _sweepPhase, _deviation, _doppler, _toggleCountdown, _envelope;
-    private bool _on, _triggered;
-    private double _triggerRemaining;
+    private bool _on, _triggered, _usesPhrases, _repeats, _keyed;
+    private double _triggerRemaining, _gapRemaining;
     private double _testPhase;
 
     public double I, Q;
@@ -196,11 +202,13 @@ internal sealed class Interferer
     /// <summary>テスト用。疑似音声の代わりに使う正弦波の周波数。</summary>
     internal double? TestToneHz { get; set; }
 
-    public Interferer(double fs, Rng rng)
+    public Interferer(double fs, Rng rng, PhraseSource source)
     {
         _fs = fs;
         _rng = rng;
         _voice = new PseudoVoice(fs, rng);
+        _source = source;
+        _phrase = new PhraseVoice(fs, source.Rng);
         _rayleigh = new RayleighProcess(rng);
         _level = new Smoothed(fs, 0);
         _offset = new Smoothed(fs, 0);
@@ -211,11 +219,20 @@ internal sealed class Interferer
 
     public double OffsetHz => _p.OffsetHz;
 
+    internal double FadePower => _fade.I * _fade.I + _fade.Q * _fade.Q;
+
     public void Apply(InterfererSettings p, bool enabled, ModeSpec spec, double dopplerHz, bool snap)
     {
         bool wasActive = Active;
         Active = enabled && p.Kind != InterfererKind.None;
         _p = p;
+        if (!Active || !IsVoice)
+        {
+            _phrase.Stop();
+            _gapRemaining = 0;
+        }
+        if (!_triggered)
+            ChooseVoice();
         _deviation = spec.DeviationHz;
         _doppler = Math.Max(0.5, dopplerHz);
         _level.SetTarget(Db.ToAmplitude(-p.DesiredToUndesiredDb) * spec.ReferenceLevel);
@@ -227,26 +244,57 @@ internal sealed class Interferer
         }
     }
 
-    /// <summary>短時間だけ発生させる(偶発イベント、同時送信)。<see cref="Release"/> か時間切れで止まる。</summary>
+    /// <summary>
+    /// 短時間だけ発生させる(偶発イベント、同時送信)。他局の声は、フレーズを 1 つ最後まで流して止まる。
+    /// それ以外は <paramref name="seconds"/> で止まる。無限大なら <see cref="Release"/> まで続け、フレーズは繰り返す。
+    /// </summary>
     public void Trigger(InterfererSettings p, ModeSpec spec, double dopplerHz, double seconds)
     {
         _triggered = true;
         _triggerRemaining = seconds * _fs;
         if (!Active && p.IndependentFading)
         {
-            var (i, q) = _rayleigh.Step(0, 0);
+            var (i, q) = Fade(p, 0);
             _fade.Snap(i, q);
         }
         Apply(p, true, spec, dopplerHz, snap: !Active);
+        _phrase.Stop();
+        _gapRemaining = 0;
+        ChooseVoice();
+        _repeats = double.IsPositiveInfinity(seconds);
+        if (_usesPhrases)
+        {
+            _triggerRemaining = double.PositiveInfinity;
+            _phrase.Start(_source.Draw());
+        }
     }
 
     public void Release() => _triggerRemaining = 0;
 
+    /// <summary>独立フェージングの利得。DirectToScattered が 0 ならレイリー、大きいほど揺れが浅い。</summary>
+    private (double I, double Q) Fade(InterfererSettings p, double dt)
+    {
+        var (i, q) = _rayleigh.Step(_doppler, dt);
+        double scattered = Math.Sqrt(1 / (1 + p.DirectToScattered));
+        return (Math.Sqrt(p.DirectToScattered) * scattered + i * scattered, q * scattered);
+    }
+
+    private bool IsVoice => _p.Kind is InterfererKind.VoiceFm or InterfererKind.VoiceAm;
+
+    /// <summary>フレーズと疑似音声のどちらを使うかを決める。フレーズの途中では変えない。</summary>
+    private void ChooseVoice()
+    {
+        if (!_phrase.Playing)
+            _usesPhrases = IsVoice && _source.Available;
+    }
+
     public void StepControl(int interval)
     {
+        if (!_triggered)
+            ChooseVoice();
         if (_p.IndependentFading)
         {
-            var (i, q) = _rayleigh.Step(_doppler, interval / _fs);
+            var (i, q) = Fade(_p, interval / _fs);
             _fade.SetTarget(i, q, interval);
         }
         else
@@ -262,11 +310,15 @@ internal sealed class Interferer
         {
             _on = --_triggerRemaining > 0;
             if (!_on && _envelope == 0)
+            {
                 Active = false;
+                _phrase.Stop();
+            }
         }
         else if (_p.Intermittent)
         {
-            if (--_toggleCountdown <= 0)
+            // 話の途中では切らず、フレーズが終わるまで待つ。
+            if (--_toggleCountdown <= 0 && !(_on && _phrase.Playing))
             {
                 _on = !_on;
                 _toggleCountdown = _rng.NextExponential() * (_on ? _p.MeanOnSeconds : _p.MeanOffSeconds) * _fs;
@@ -276,7 +328,8 @@ internal sealed class Interferer
         {
             _on = true;
         }
-        _envelope = Math.Clamp(_envelope + (_on ? 500.0 : -500.0) / _fs, 0, 1);
+        _keyed = _usesPhrases ? StepPhrases() : _on;
+        _envelope = Math.Clamp(_envelope + (_keyed ? 500.0 : -500.0) / _fs, 0, 1);
         _fade.Next();
         double level = _level.Next() * amplitude * _envelope;
         double offset = _offset.Next();
@@ -289,10 +342,14 @@ internal sealed class Interferer
         switch (_p.Kind)
         {
             case InterfererKind.VoiceFm:
-                offset += _deviation * Math.Clamp(NextAudio() * 1.5, -1, 1);
+                offset += _deviation * NextAudio(emphasis: true);
+                break;
+            case InterfererKind.VoiceAm when _p.SuppressedCarrier:
+                // 搬送波のない両側波帯。受信機が片側だけを通すので、SSB の局と同じに聞こえる。
+                level *= SidebandGain * NextAudio(emphasis: false);
                 break;
             case InterfererKind.VoiceAm:
-                level *= 1 + 0.9 * Math.Clamp(NextAudio() * 1.5, -1, 1);
+                level *= 1 + 0.9 * NextAudio(emphasis: false);
                 break;
             case InterfererKind.SweepingCarrier:
                 _sweepPhase += _p.SweepRateHz / _fs;
@@ -309,13 +366,46 @@ internal sealed class Interferer
         Q = level * (cos * _fade.Q + sin * _fade.I);
     }
 
-    private double NextAudio()
+    /// <summary>フレーズと、その後の間を進める。電波を出している間は true。</summary>
+    private bool StepPhrases()
     {
+        if (!_on)
+        {
+            _gapRemaining = 0;
+            return false;
+        }
+        if (_phrase.Playing)
+            return true;
+        if (_gapRemaining > 0)
+        {
+            if (--_gapRemaining <= 0)
+                _phrase.Start(_source.Draw());
+            return false;
+        }
+        if (_triggered && !_repeats)
+        {
+            _triggerRemaining = 0;
+            return false;
+        }
+        if (!_keyed)
+        {
+            _phrase.Start(_source.Draw());
+            return _phrase.Playing;
+        }
+        // 1 つ流し終えた。相手の局は送信を止め、少し間を置く。
+        _gapRemaining = (_triggered ? _source.Rng.Range(0.3, 0.8) : _source.Rng.Range(1, 6)) * _fs;
+        return false;
+    }
+
+    private double NextAudio(bool emphasis)
+    {
+        if (_usesPhrases)
+            return _phrase.Next(emphasis);
         if (TestToneHz is not { } hz)
-            return _voice.Next();
+            return Math.Clamp(_voice.Next() * 1.5, -1, 1);
         _testPhase += 2 * Math.PI * hz / _fs;
         if (_testPhase > Math.PI)
             _testPhase -= 2 * Math.PI;
-        return 0.4 * Math.Sin(_testPhase);
+        return 0.6 * Math.Sin(_testPhase);
     }
 }

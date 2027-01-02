@@ -16,6 +16,8 @@
 3. ボイスチャットアプリの入力デバイスを「CABLE Output」にし、ノイズ抑制、エコー除去、自動音量調整を切ります。
 4. 「開始」を押し、プリセットを選んで話します。
 
+「他局が割り込む」を押すと、「感度ありますか、どうぞ」のような無線の定型フレーズを 1 つ流します。混信や偶発イベントの声も同じです。フレーズの分類はプリセットに合わせて変わり、「詳細調整」で選ぶこともできます。
+
 「テスト送信」と「モニター」を使うと、相手にどう聞こえるかを自分のヘッドホンで確かめられます。
 
 ### ゲームで使うとき
@@ -53,6 +55,12 @@ dotnet run --project src/RadioNoise.Cli -c Release -- bench
 | `src/RadioNoise.Audio` | WASAPI の入出力、キー入力の監視、通知領域のアイコン |
 | `src/RadioNoise.App` | WinUI 3 の画面 |
 | `src/RadioNoise.Cli` | WAV ファイルの処理と負荷の計測 |
+
+他局の声の文は [docs/spec/radio-phrases.json](docs/spec/radio-phrases.json) にあります。変えたら `tools/generate-phrases.sh`(準備はファイルの先頭を参照)で音声を作り直します。
+
+## 他局の声のライセンス
+
+`assets/phrases` の音声は、[Style-Bert-VITS2](https://github.com/litagin02/Style-Bert-VITS2) と [Style-Bert-VITS2 JVNV コーパスモデル](https://huggingface.co/litagin/style_bert_vits2_jvnv)(litagin)で合成し、音量などを調整したものです。モデルの学習には [JVNV コーパス](https://sites.google.com/site/shinnosuketakamichi/research-topics/jvnv_corpus)(Detai Xin ほか)が使われています。音声のライセンスは、モデルと同じ [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ja) です。詳しくは [LICENSE.txt](assets/phrases/LICENSE.txt) を見てください。
 
 ## 文書
 
